@@ -437,6 +437,15 @@
                     <i data-lucide="send" class="w-4 h-4 text-gold"></i>
                 </button>
             </form>
+            <!-- استرجاع الحساب برقم التسجيل أو الهاتف -->
+<div class="mt-4 pt-4 border-t border-slate-200 text-center space-y-2">
+  <p class="text-[11px] text-slate-500 font-semibold">أرسلت طلب انضمام من قبل؟ ادخل برقم التسجيل أو الهاتف:</p>
+  <div class="flex gap-2">
+    <input type="text" id="existing-member-lookup" placeholder="رقم التسجيل أو رقم الهاتف" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-right">
+    <button type="button" onclick="window.loginExistingMember()" class="bg-navy text-gold-light px-4 py-2 rounded-xl text-xs font-bold shrink-0">دخول</button>
+  </div>
+</div>
+
         </div>
 
         <!-- ==================== 3. PENDING APPROVAL SCREEN ==================== -->
@@ -1336,6 +1345,31 @@
             currentUser = null;
             routeUserScreen();
         };
+       window.loginExistingMember = async function() {
+          const input = document.getElementById('existing-member-lookup');
+          const query = input ? input.value.trim() : '';
+          if (!query) {
+         showToast("يرجى إدخال رقم التسجيل أو رقم الهاتف", "error");
+     return;
+  }
+
+  await syncAllFromSupabase(true);
+
+  const matched = allMembers.find(m =>
+    m.role !== 'leader' &&
+    ((m.studentId && m.studentId.trim() === query) || (m.phone && m.phone.trim() === query))
+  );
+
+  if (!matched) {
+    showToast("لم يتم العثور على طلب بهذا الرقم، تأكد أو سجّل طلباً جديداً", "error");
+    return;
+  }
+
+  currentUser = matched;
+  localStorage.setItem('epc_sb_active_user', JSON.stringify(matched));
+  showToast(matched.status === 'approved' ? `مرحباً بعودتك ${matched.name}!` : "تم استرجاع طلبك، لا يزال قيد المراجعة");
+  routeUserScreen();
+};
 
         // 7. SCREEN ROUTING & UI POPULATION
         function routeUserScreen() {
