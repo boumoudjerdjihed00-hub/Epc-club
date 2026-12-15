@@ -1,789 +1,2120 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>نادي رواد الاقتصاد — Economics Pioneers Club</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #f1f5f9;
-      color: #0f172a;
-      margin: 0;
-    }
-    .perspective { perspective: 1200px; }
-    .flip-inner {
-      position: relative;
-      width: 100%;
-      height: 230px;
-      transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      cursor: pointer;
-    }
-    .flip-inner.flipped { transform: rotateY(180deg); }
-    .flip-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 1.25rem;
-    }
-    .flip-back { transform: rotateY(180deg); }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px); }
-      40% { transform: translateX(7px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
-    }
-    .shake { animation: shake 0.35s ease; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f2537">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="رواد الاقتصاد">
+    <title>نادي رواد الاقتصاد | Economics Pioneers Club</title>
+
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0f2537',
+                            light: '#183750',
+                            dark: '#091824',
+                        },
+                        gold: {
+                            DEFAULT: '#c59b27',
+                            light: '#e2bd56',
+                            dark: '#9e7a19',
+                            soft: '#fdf8eb'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #eef2f6;
+            color: #1e293b;
+            overflow-x: hidden;
+            user-select: none;
+        }
+        input, textarea, select {
+            user-select: text;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        /* 3D Card Flip Styles */
+        .perspective-1000 {
+            perspective: 1200px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            overflow: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        .card-bg-gradient {
+            background: linear-gradient(135deg, #0b1c2c 0%, #14324a 55%, #0a1926 100%);
+        }
+        .card-gold-border {
+            box-shadow: 0 15px 35px -5px rgba(15, 37, 55, 0.45), 0 0 0 1.5px rgba(197, 155, 39, 0.45);
+        }
+        .card-mesh {
+            background-image: radial-gradient(rgba(197, 155, 39, 0.16) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        .bottom-nav-shadow {
+            box-shadow: 0 10px 30px -5px rgba(15, 37, 55, 0.18), 0 4px 12px -2px rgba(0, 0, 0, 0.06);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.35s ease-out forwards;
+        }
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(197, 155, 39, 0.45); }
+            50% { box-shadow: 0 0 0 10px rgba(197, 155, 39, 0); }
+        }
+        .pulse-gold {
+            animation: pulseGold 2.2s infinite;
+        }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-[#eef2f6] min-h-screen flex justify-center">
 
-  <header class="bg-slate-900 text-white border-b border-amber-400/30 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow">
-          EPC
-        </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold leading-tight">نادي رواد الاقتصاد</h1>
-          <p class="text-xs text-amber-300">Economics Pioneers Club — جامعة أحمد زبانة غليزان</p>
-        </div>
-      </div>
+    <!-- Mobile App Shell Container -->
+    <div id="app-shell" class="w-full max-w-md bg-[#f5f8fb] min-h-screen relative shadow-2xl flex flex-col overflow-hidden">
 
-      <div id="session-controls" class="flex items-center gap-2">
-        <span id="session-badge" class="hidden text-xs px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 font-semibold"></span>
-        <button id="logout-btn" onclick="logoutSession()" class="hidden text-xs px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold transition">
-          تسجيل الخروج
-        </button>
-      </div>
+        <!-- Global Toast Notification -->
+        <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] w-[90%] max-w-sm pointer-events-none flex flex-col gap-2"></div>
+
+        <!-- Custom Confirmation Modal -->
+        <div id="confirm-modal" class="fixed inset-0 bg-navy-dark/75 backdrop-blur-sm z-[110] hidden items-center justify-center p-4">
+            <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl animate-slide-up border border-slate-100">
+                <div id="confirm-icon-wrap" class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                </div>
+                <h3 id="confirm-title" class="text-lg font-bold text-center text-navy mb-2">تأكيد الإجراء</h3>
+                <p id="confirm-message" class="text-sm text-slate-500 text-center mb-6 leading-relaxed">هل أنت متأكد من تنفيذ هذا الإجراء؟</p>
+                <div class="flex gap-3">
+                    <button id="confirm-cancel-btn" class="flex-1 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm hover:bg-slate-200 transition">إلغاء</button>
+                    <button id="confirm-ok-btn" class="flex-1 py-3 rounded-xl bg-red-600 text-white font-bold text-sm hover:bg-red-700 transition shadow-md">تأكيد</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lightbox Modal for Gallery Works -->
+        <div id="lightbox-modal" class="fixed inset-0 bg-navy-dark/90 backdrop-blur-md z-[105] hidden flex-col justify-between p-5">
+            <div class="flex items-center justify-between text-white">
+                <span id="lb-category" class="px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold-light text-xs font-bold">التصنيف</span>
+                <button onclick="closeLightbox()" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="my-auto flex flex-col items-center max-h-[75vh] overflow-y-auto">
+                <img id="lb-image" src="" alt="عمل النادي" class="w-full max-h-[48vh] object-contain rounded-2xl shadow-2xl border border-white/10 mb-4 bg-black/40">
+                <div class="w-full bg-navy-light/90 border border-white/10 rounded-2xl p-4 text-white space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h3 id="lb-title" class="text-base font-extrabold text-gold-light">عنوان العمل</h3>
+                        <span id="lb-date" class="text-[11px] text-slate-300 font-mono"></span>
+                    </div>
+                    <p id="lb-desc" class="text-xs text-slate-200 leading-relaxed"></p>
+                    <a id="lb-file-link" href="#" target="_blank" rel="noopener" class="hidden inline-flex items-center gap-1.5 text-xs font-bold text-gold-light underline pt-1">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                        <span>فتح الملف المرفق</span>
+                    </a>
+                    <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+                        <span id="lb-author">نُشر بواسطة: قائد النادي</span>
+                        <span id="lb-likes">0 إعجاب</span>
+                    </div>
+                </div>
+            </div>
+            <div class="h-2"></div>
+        </div>
+
+        <!-- Add New Gallery Work Modal -->
+        <div id="add-work-modal" class="fixed inset-0 bg-navy-dark/75 backdrop-blur-sm z-[100] hidden items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-white rounded-t-[2rem] sm:rounded-3xl p-6 w-full max-w-md shadow-2xl animate-slide-up max-h-[90vh] overflow-y-auto">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="w-1.5 h-5 bg-gold rounded-full"></span>
+                        <h3 class="text-base font-extrabold text-navy">نشر صورة أو عمل جديد للنادي</h3>
+                    </div>
+                    <button onclick="closeAddWorkModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <form id="add-work-form" class="space-y-4">
+                    <!-- Image Upload Box -->
+                    <div onclick="document.getElementById('work-photo-input').click()" class="cursor-pointer border-2 border-dashed border-gold/60 bg-gold-soft/30 rounded-2xl p-4 flex flex-col items-center justify-center text-center min-h-[140px] relative overflow-hidden">
+                        <div id="work-photo-preview" class="flex flex-col items-center">
+                            <div class="w-12 h-12 rounded-2xl bg-gold/20 text-gold-dark flex items-center justify-center mb-2">
+                                <i data-lucide="image-plus" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs font-extrabold text-navy">اضغط لاختيار صورة النشاط أو المشروع *</span>
+                            <span class="text-[10px] text-slate-400 mt-1">يتم رفع الملفات إلى حاوية epc-files في Supabase</span>
+                        </div>
+                    </div>
+                    <input type="file" id="work-photo-input" accept="image/*" class="hidden">
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">ملف مرفق اختياري (PDF / مستند / عرض)</label>
+                        <input type="file" id="work-attachment-input" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-[11px] font-bold text-slate-600 focus:outline-none focus:border-navy">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">عنوان العمل أو النشاط *</label>
+                        <input type="text" id="work-title" required placeholder="مثال: افتتاح الملتقى الطلابي حول المقاولاتية" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3 text-xs font-bold focus:outline-none focus:border-navy">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">التصنيف *</label>
+                            <select id="work-category" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3 text-xs font-bold focus:outline-none focus:border-navy">
+                                <option value="ملتقيات وندوات">🏛️ ملتقيات وندوات</option>
+                                <option value="سلسلة دقيقة اقتصاد">⏱️ سلسلة دقيقة اقتصاد</option>
+                                <option value="ورشات تدريبية">🎓 ورشات تدريبية</option>
+                                <option value="مشاريع ريادية">🚀 مشاريع ريادية</option>
+                                <option value="حملات تطوعية">🤝 حملات تطوعية</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ النشاط *</label>
+                            <input type="date" id="work-date" required class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3 text-xs font-bold focus:outline-none focus:border-navy">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">وصف وتفاصيل الإنجاز *</label>
+                        <textarea id="work-desc" rows="3" required placeholder="اكتب تفاصيل هذا العمل، أهدافه، وأبرز مخرجاته..." class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3 text-xs font-semibold focus:outline-none focus:border-navy"></textarea>
+                    </div>
+
+                    <button type="submit" id="work-submit-btn" class="w-full py-3.5 rounded-2xl bg-navy text-white font-extrabold text-sm shadow-lg hover:bg-navy-light transition flex items-center justify-center gap-2">
+                        <i data-lucide="upload-cloud" class="w-4 h-4 text-gold"></i>
+                        <span>نشر في معرض أشغال النادي</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ==================== 1. LOADING SCREEN ==================== -->
+        <div id="screen-loading" class="flex-1 flex flex-col items-center justify-center bg-navy text-white p-8 z-50">
+            <div class="w-24 h-24 rounded-full bg-white p-1.5 shadow-xl mb-6 pulse-gold flex items-center justify-center">
+                <div id="loading-logo-container" class="w-full h-full rounded-full overflow-hidden flex items-center justify-center bg-navy"></div>
+            </div>
+            <h1 class="text-2xl font-extrabold tracking-wide text-white mb-1">نادي رواد الاقتصاد</h1>
+            <p class="text-xs text-gold-light tracking-widest uppercase mb-2">Economics Pioneers Club</p>
+            <p class="text-[11px] text-slate-300 mb-8">جامعة أحمد زبانة - غليزان</p>
+            <div class="w-44 h-1.5 bg-navy-light rounded-full overflow-hidden">
+                <div class="h-full bg-gold w-2/3 rounded-full animate-pulse"></div>
+            </div>
+            <p class="text-xs text-slate-400 mt-4">جاري تهيئة البوابة الرقمية...</p>
+        </div>
+
+        <!-- ==================== 2. GATEWAY / WELCOME & REGISTRATION SCREEN ==================== -->
+        <div id="screen-register" class="hidden flex-1 flex-col bg-[#f5f8fb] overflow-y-auto pb-10">
+            <div class="bg-navy text-white pt-9 pb-9 px-6 rounded-b-[2.5rem] shadow-lg relative overflow-hidden">
+                <div class="absolute -left-10 -top-10 w-44 h-44 rounded-full bg-gold/15 blur-2xl"></div>
+                <div class="flex items-center justify-between mb-3 relative z-10">
+                    <div>
+                        <span class="text-[11px] text-gold-light font-bold block">جامعة أحمد زبانة - غليزان</span>
+                        <h1 class="text-2xl font-extrabold mt-0.5">نادي رواد الاقتصاد</h1>
+                        <p class="text-[10px] text-slate-300 tracking-wider uppercase">Economics Pioneers Club</p>
+                    </div>
+                    <div class="w-16 h-16 rounded-full bg-white p-1 shadow-lg shrink-0" id="reg-logo"></div>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed relative z-10 mt-2">
+                    مرحباً بك في المنصة الرقمية الرسمية للنادي. اختر طريقة الدخول المناسبة أدناه:
+                </p>
+            </div>
+
+            <!-- Mode Selector Tabs -->
+            <div class="px-5 -mt-5 relative z-20">
+                <div class="bg-white p-1.5 rounded-2xl shadow-md border border-slate-100 grid grid-cols-2 gap-1.5">
+                    <button type="button" id="gate-tab-leader" onclick="switchGateMode('leader')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition bg-navy text-gold-light shadow-sm">
+                        <i data-lucide="crown" class="w-4 h-4"></i>
+                        <span>دخول قائد النادي</span>
+                    </button>
+                    <button type="button" id="gate-tab-student" onclick="switchGateMode('student')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition text-slate-500 hover:text-navy">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        <span>طلب انضمام طالب</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MODE A: CLUB LEADER LOGIN / SETUP FORM -->
+            <form id="leader-login-form" class="px-5 mt-5 space-y-4 animate-slide-up">
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-gold/30 space-y-4">
+                    <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+                        <div class="w-9 h-9 rounded-xl bg-gold-soft text-gold-dark flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-extrabold text-navy text-sm">بوابة قائد النادي (Admin)</h2>
+                            <p class="text-[11px] text-slate-400">أدخل كلمة المرور السرية لفتح لوحة القيادة الكاملة</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">كلمة مرور قائد النادي السرية *</label>
+                        <div class="relative">
+                            <i data-lucide="key-round" class="w-4 h-4 text-gold-dark absolute right-3.5 top-3.5"></i>
+                            <input type="password" id="leader-password-input" required placeholder="أدخل كلمة المرور السرية" class="w-full bg-gold-soft/40 border border-gold/40 rounded-2xl py-3 pr-10 pl-4 text-sm font-extrabold text-navy text-left dir-ltr focus:outline-none focus:border-navy focus:bg-white transition">
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-100 space-y-3">
+                        <p class="text-[11px] font-bold text-slate-500">بيانات بطاقة القائد (يمكنك تعديلها الآن أو لاحقاً):</p>
+
+                        <div class="flex items-center gap-3">
+                            <div onclick="document.getElementById('leader-photo-input').click()" class="cursor-pointer w-16 h-16 rounded-2xl bg-slate-100 border-2 border-dashed border-gold flex flex-col items-center justify-center overflow-hidden shrink-0">
+                                <div id="leader-photo-preview" class="flex flex-col items-center text-center">
+                                    <i data-lucide="camera" class="w-5 h-5 text-gold"></i>
+                                    <span class="text-[9px] font-bold text-navy mt-0.5">صورتك</span>
+                                </div>
+                            </div>
+                            <input type="file" id="leader-photo-input" accept="image/*" class="hidden">
+                            <div class="flex-1">
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">اسم قائد النادي *</label>
+                                <input type="text" id="leader-name-input" required value="بوموجر محمد جهاد" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs font-extrabold text-navy focus:outline-none focus:border-navy">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">التخصص</label>
+                                <input type="text" id="leader-major-input" value="الجذع المشترك كلية العلوم الاقتصادية، التجارية وعلوم التسيير" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs font-bold text-navy focus:outline-none focus:border-navy">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">رقم الهاتف</label>
+                                <input type="tel" id="leader-phone-input" value="0774307259" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs font-bold text-navy text-left dir-ltr focus:outline-none focus:border-navy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="leader-submit-btn" class="w-full py-4 rounded-2xl bg-navy text-white font-extrabold text-sm shadow-lg hover:bg-navy-light active:scale-[0.99] transition flex items-center justify-center gap-2">
+                    <i data-lucide="crown" class="w-5 h-5 text-gold"></i>
+                    <span>تفعيل الدخول كـ قائد النادي</span>
+                </button>
+            </form>
+
+            <!-- MODE B: STUDENT MEMBERSHIP APPLICATION FORM -->
+            <form id="register-form" class="hidden px-5 mt-5 space-y-4 animate-slide-up">
+                <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 flex items-center gap-4">
+                    <div class="relative group cursor-pointer shrink-0" onclick="document.getElementById('reg-photo-input').click()">
+                        <div id="reg-photo-preview" class="w-20 h-20 rounded-2xl bg-slate-100 border-2 border-dashed border-gold flex flex-col items-center justify-center overflow-hidden text-slate-400">
+                            <i data-lucide="camera" class="w-6 h-6 text-gold mb-1"></i>
+                            <span class="text-[9px] font-bold text-navy">صورتك</span>
+                        </div>
+                        <div class="absolute -bottom-1.5 -left-1.5 w-7 h-7 rounded-full bg-navy text-white flex items-center justify-center shadow-md border-2 border-white">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-extrabold text-navy">الصورة الشخصية للبطاقة</h3>
+                        <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">أضف صورة شخصية واضحة ليتم اعتمادها في بطاقة عضويتك الذكية.</p>
+                    </div>
+                    <input type="file" id="reg-photo-input" accept="image/*" class="hidden">
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3.5">
+                    <div class="flex items-center gap-2 border-b border-slate-100 pb-2.5">
+                        <span class="w-1.5 h-5 bg-gold rounded-full"></span>
+                        <h2 class="font-bold text-navy text-sm">استمارة طلب الانضمام للنادي</h2>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">الاسم واللقب الكامل *</label>
+                        <div class="relative">
+                            <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute right-3.5 top-3.5"></i>
+                            <input type="text" id="reg-name" required placeholder="أدخل اسمك ولقبك الكامل" class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-2.5 pr-10 pl-4 text-xs font-bold focus:outline-none focus:border-navy focus:bg-white transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">التخصص *</label>
+                            <select id="reg-major" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-2.5 px-3 text-xs font-bold focus:outline-none focus:border-navy focus:bg-white transition">
+                                <option value="الجذع المشترك كلية العلوم الاقتصادية، التجارية وعلوم التسيير" selected>الجذع المشترك كلية العلوم الاقتصادية، التجارية وعلوم التسيير</option>
+                                <option value="علوم اقتصادية">علوم اقتصادية</option>
+                                <option value="إدارة أعمال">إدارة أعمال</option>
+                                <option value="محاسبة ومالية">محاسبة ومالية</option>
+                                <option value="علوم تجارية">علوم تجارية</option>
+                                <option value="تسويق رقمي">تسويق رقمي</option>
+                                <option value="اقتصاد نقدي وبنكي">اقتصاد نقدي وبنكي</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">المستوى الدراسي *</label>
+                            <select id="reg-level" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-2.5 px-3 text-xs font-bold focus:outline-none focus:border-navy focus:bg-white transition">
+                                <option value="السنة الأولى (L1)">السنة الأولى (L1)</option>
+                                <option value="السنة الثانية (L2)">السنة الثانية (L2)</option>
+                                <option value="السنة الثالثة (L3)">السنة الثالثة (L3)</option>
+                                <option value="ماستر 1 (M1)">ماستر 1 (M1)</option>
+                                <option value="ماستر 2 (M2)">ماستر 2 (M2)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">اللجنة المفضلة داخل النادي *</label>
+                        <select id="reg-committee" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-2.5 px-3 text-xs font-bold focus:outline-none focus:border-navy focus:bg-white transition">
+                            <option value="اللجنة العلمية والتكوين">📚 اللجنة العلمية والتكوين</option>
+                            <option value="لجنة الإعلام والتصميم">🎨 لجنة الإعلام والتصميم</option>
+                            <option value="لجنة التنظيم والفعاليات">🎯 لجنة التنظيم والفعاليات</option>
+                            <option value="لجنة المقاولاتية والمشاريع">🚀 لجنة المقاولاتية والمشاريع</option>
+                            <option value="لجنة العلاقات الخارجية">🤝 لجنة العلاقات الخارجية</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">رقم التسجيل الجامعي *</label>
+                            <input type="text" id="reg-student-id" required placeholder="202637..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-2.5 px-3 text-xs font-bold text-left dir-ltr focus:outline-none focus:border-navy focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">رقم الهاتف *</label>
+                            <input type="tel" id="reg-phone" required placeholder="06/07/05..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-2.5 px-3 text-xs font-bold text-left dir-ltr focus:outline-none focus:border-navy focus:bg-white transition">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="reg-submit-btn" class="w-full py-4 rounded-2xl bg-navy text-white font-extrabold text-sm shadow-lg hover:bg-navy-light active:scale-[0.99] transition flex items-center justify-center gap-2">
+                    <span>إرسال طلب الانضمام لقائد النادي</span>
+                    <i data-lucide="send" class="w-4 h-4 text-gold"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- ==================== 3. PENDING APPROVAL SCREEN ==================== -->
+        <div id="screen-pending" class="hidden flex-1 flex-col items-center justify-center p-6 text-center bg-[#f5f8fb]">
+            <div class="bg-white rounded-[2rem] p-7 shadow-xl border border-slate-100 w-full max-w-sm animate-slide-up">
+                <div class="w-20 h-20 rounded-3xl bg-gold-soft text-gold-dark flex items-center justify-center mx-auto mb-5 relative">
+                    <i data-lucide="hourglass" class="w-10 h-10"></i>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-gold rounded-full animate-ping"></span>
+                </div>
+                <h2 class="text-xl font-extrabold text-navy mb-2">طلبك قيد المراجعة</h2>
+                <p class="text-xs text-slate-500 leading-relaxed mb-5">
+                    شكراً لانضمامك <span id="pending-user-name" class="font-extrabold text-navy"></span>! تم إرسال طلبك بنجاح إلى <span class="text-gold-dark font-extrabold">قائد النادي</span>. سيتم فتح التطبيق وإصدار بطاقتك فور الموافقة على طلبك.
+                </p>
+                <div class="bg-slate-50 rounded-2xl p-4 text-right text-xs space-y-2 mb-6 border border-slate-100">
+                    <div class="flex justify-between gap-2"><span class="text-slate-400 shrink-0">التخصص:</span><span id="pending-user-major" class="font-bold text-navy text-left"></span></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-400 shrink-0">اللجنة:</span><span id="pending-user-committee" class="font-bold text-navy"></span></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-400 shrink-0">رقم التسجيل:</span><span id="pending-user-id" class="font-bold text-navy font-mono"></span></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-400 shrink-0">حالة الطلب:</span><span class="text-amber-600 font-extrabold">⏳ في انتظار موافقة القائد</span></div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <button onclick="window.checkApprovalNow()" class="w-full py-3 rounded-xl bg-navy text-white font-bold text-xs shadow-md hover:bg-navy-light transition flex items-center justify-center gap-2">
+                        <i data-lucide="refresh-cw" class="w-4 h-4 text-gold"></i>
+                        <span>تحديث حالة الطلب</span>
+                    </button>
+                    <button onclick="window.cancelPendingAndBack()" class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs hover:bg-slate-200 transition">
+                        العودة لشاشة البداية
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 4. BANNED SCREEN ==================== -->
+        <div id="screen-banned" class="hidden flex-1 flex-col items-center justify-center p-6 text-center bg-navy-dark text-white">
+            <div class="bg-navy border border-red-500/30 rounded-[2rem] p-8 shadow-2xl w-full max-w-sm">
+                <div class="w-20 h-20 rounded-3xl bg-red-500/10 text-red-400 flex items-center justify-center mx-auto mb-5">
+                    <i data-lucide="ban" class="w-10 h-10"></i>
+                </div>
+                <h2 class="text-xl font-extrabold text-white mb-2">تم تقييد الوصول</h2>
+                <p class="text-xs text-slate-300 leading-relaxed mb-6">
+                    عذراً، لم يتم قبول طلبك أو تم تقييد عضويتك في <span class="text-gold font-bold">نادي رواد الاقتصاد</span> من طرف إدارة النادي.
+                </p>
+                <button onclick="window.cancelPendingAndBack()" class="w-full py-3 rounded-xl bg-white/10 text-white text-xs font-bold hover:bg-white/20 transition">
+                    العودة لشاشة البداية
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== 5. MAIN AUTHENTICATED APP ==================== -->
+        <div id="screen-main" class="hidden flex-1 flex-col h-screen overflow-hidden">
+
+            <!-- TAB 1: HOME / ANNOUNCEMENTS -->
+            <div id="tab-home" class="tab-view flex-1 overflow-y-auto pb-28">
+                <div class="bg-navy text-white pt-8 pb-7 px-5 rounded-b-[2.2rem] shadow-lg relative overflow-hidden">
+                    <div class="absolute right-0 top-0 w-48 h-48 bg-gold/10 rounded-full blur-2xl -mr-16 -mt-16"></div>
+                    <div class="flex items-center justify-between relative z-10 mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full bg-white p-0.5 shadow-md shrink-0" id="home-header-logo"></div>
+                            <div>
+                                <p class="text-[11px] text-gold-light font-semibold">أهلاً بك في النادي 👋</p>
+                                <h1 id="home-user-greeting" class="text-base font-extrabold text-white leading-tight">عضو النادي</h1>
+                            </div>
+                        </div>
+                        <span id="home-role-badge" class="px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold-light text-[11px] font-bold shrink-0">
+                            عضو معتمد
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 relative z-10">
+                        <div class="bg-navy-light/80 backdrop-blur-sm border border-white/10 rounded-2xl p-3 text-center">
+                            <span id="stat-total-members" class="block text-lg font-black text-gold-light">1</span>
+                            <span class="text-[10px] text-slate-300 font-semibold">عضو معتمد</span>
+                        </div>
+                        <div class="bg-navy-light/80 backdrop-blur-sm border border-white/10 rounded-2xl p-3 text-center">
+                            <span id="stat-total-works" class="block text-lg font-black text-white">0</span>
+                            <span class="text-[10px] text-slate-300 font-semibold">عمل وصورة</span>
+                        </div>
+                        <div class="bg-navy-light/80 backdrop-blur-sm border border-white/10 rounded-2xl p-3 text-center">
+                            <span id="stat-total-posts" class="block text-lg font-black text-emerald-400">0</span>
+                            <span class="text-[10px] text-slate-300 font-semibold">إعلان ونشاط</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 pt-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-5 bg-gold rounded-full"></span>
+                            <h2 class="font-extrabold text-navy text-base">إعلانات وأخبار النادي</h2>
+                        </div>
+                        <button id="home-quick-publish-btn" onclick="switchTab('admin')" class="hidden text-xs font-bold bg-gold-soft text-gold-dark px-3 py-1.5 rounded-xl flex items-center gap-1 border border-gold/30">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>نشر إعلان</span>
+                        </button>
+                    </div>
+
+                    <div id="home-posts-list" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <!-- TAB 2: CLUB GALLERY & WORKS -->
+            <div id="tab-gallery" class="tab-view hidden flex-1 overflow-y-auto pb-28">
+                <div class="bg-navy text-white pt-8 pb-6 px-5 rounded-b-[2.2rem] shadow-lg relative overflow-hidden mb-5">
+                    <div class="flex items-center justify-between relative z-10">
+                        <div>
+                            <span class="text-[11px] text-gold-light font-bold">التوثيق البصري والإنجازات</span>
+                            <h2 class="text-xl font-extrabold mt-0.5">أشغال وصور النادي</h2>
+                            <p class="text-[11px] text-slate-300 mt-1">معرض نشاطات، ملتقيات، ومشاريع رواد الاقتصاد</p>
+                        </div>
+                        <button id="gallery-add-btn" onclick="openAddWorkModal()" class="hidden px-3.5 py-2.5 rounded-2xl bg-gold text-navy-dark font-extrabold text-xs shadow-lg hover:bg-gold-light transition flex items-center gap-1.5 shrink-0">
+                            <i data-lucide="camera" class="w-4 h-4"></i>
+                            <span>إضافة عمل</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="px-5 mb-4 flex gap-2 overflow-x-auto pb-1">
+                    <button onclick="filterGallery('all', event)" class="gal-filter active px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-navy text-gold-light shrink-0 transition">الكل</button>
+                    <button onclick="filterGallery('ملتقيات وندوات', event)" class="gal-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0 transition">🏛️ ملتقيات</button>
+                    <button onclick="filterGallery('سلسلة دقيقة اقتصاد', event)" class="gal-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0 transition">⏱️ دقيقة اقتصاد</button>
+                    <button onclick="filterGallery('ورشات تدريبية', event)" class="gal-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0 transition">🎓 ورشات</button>
+                    <button onclick="filterGallery('مشاريع ريادية', event)" class="gal-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0 transition">🚀 مشاريع</button>
+                </div>
+
+                <div id="gallery-works-list" class="px-5 space-y-4"></div>
+            </div>
+
+            <!-- TAB 3: SMART MEMBERSHIP CARD (3D) -->
+            <div id="tab-card" class="tab-view hidden flex-1 overflow-y-auto pb-28 px-5 pt-7">
+                <div class="text-center mb-5">
+                    <span class="text-xs font-bold text-gold-dark">الهوية الرقمية الرسمية</span>
+                    <h2 class="text-xl font-extrabold text-navy">بطاقة عضوية رواد الاقتصاد</h2>
+                    <p class="text-xs text-slate-500 mt-1">اضغط على البطاقة لقلبها وعرض رمز الاستجابة السريعة (QR)</p>
+                </div>
+
+                <div class="perspective-1000 w-full h-[238px] mx-auto mb-6 cursor-pointer" onclick="toggleCardFlip()">
+                    <div id="flip-card-inner" class="flip-card-inner">
+                        <!-- FRONT -->
+                        <div class="flip-card-front card-bg-gradient card-gold-border card-mesh p-5 text-white flex flex-col justify-between">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-10 h-10 rounded-full bg-white p-0.5 shadow" id="card-front-logo"></div>
+                                    <div>
+                                        <h3 class="text-sm font-extrabold text-white leading-tight">نادي رواد الاقتصاد</h3>
+                                        <p class="text-[9px] text-gold-light tracking-wider uppercase font-semibold">Economics Pioneers Club</p>
+                                    </div>
+                                </div>
+                                <span id="card-role-pill" class="px-2.5 py-1 rounded-full bg-gold/20 border border-gold/50 text-gold-light text-[10px] font-extrabold">
+                                    عضو نشط
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-4 my-auto py-2">
+                                <div class="w-16 h-16 rounded-2xl bg-navy-light border-2 border-gold overflow-hidden shrink-0 shadow-md flex items-center justify-center">
+                                    <img id="card-member-photo" src="" alt="صورة العضو" class="w-full h-full object-cover hidden">
+                                    <i id="card-member-placeholder" data-lucide="user" class="w-8 h-8 text-gold-light"></i>
+                                </div>
+                                <div class="space-y-1 min-w-0 flex-1">
+                                    <p class="text-[10px] text-slate-400">الاسم الكامل</p>
+                                    <h4 id="card-member-name" class="text-base font-extrabold text-white truncate">-</h4>
+                                    <div class="flex flex-wrap gap-x-2 gap-y-0.5 text-[11px] text-gold-light font-semibold">
+                                        <span id="card-member-major" class="truncate max-w-full">-</span>
+                                        <span>•</span>
+                                        <span id="card-member-level">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2 border-t border-white/10 text-[10px] text-slate-300">
+                                <span class="font-mono tracking-wider text-gold-light font-bold" id="card-serial-id">EPC-2026-001</span>
+                                <span>جامعة أحمد زبانة - غليزان</span>
+                            </div>
+                        </div>
+
+                        <!-- BACK -->
+                        <div class="flip-card-back card-bg-gradient card-gold-border p-5 text-white flex flex-col justify-between items-center text-center">
+                            <div class="w-full flex items-center justify-between text-[10px] text-gold-light border-b border-white/10 pb-2">
+                                <span class="font-bold">تحقق من العضوية الرقمية</span>
+                                <span class="font-mono">2026 / 2027</span>
+                            </div>
+
+                            <div class="bg-white p-2.5 rounded-2xl shadow-lg my-auto">
+                                <div id="member-qrcode" class="w-28 h-28 flex items-center justify-center"></div>
+                            </div>
+
+                            <div class="w-full space-y-1">
+                                <p class="text-[10px] text-slate-300">بطاقة رسمية معتمدة من إدارة نادي رواد الاقتصاد</p>
+                                <p class="text-[9px] font-mono text-gold-light tracking-widest" id="card-back-student-id">ID: EPC-2026</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <button onclick="toggleCardFlip()" class="w-full py-3.5 rounded-2xl bg-navy text-white font-bold text-sm shadow-md hover:bg-navy-light transition flex items-center justify-center gap-2">
+                        <i data-lucide="refresh-cw" class="w-4 h-4 text-gold"></i>
+                        <span>اقلب البطاقة (الوجه الأمامي / رمز QR)</span>
+                    </button>
+
+                    <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-sm space-y-2.5 text-xs">
+                        <div class="flex justify-between gap-2 py-1 border-b border-slate-50">
+                            <span class="text-slate-400 shrink-0">رقم العضوية:</span>
+                            <span id="info-serial-id" class="font-bold text-navy font-mono">-</span>
+                        </div>
+                        <div class="flex justify-between gap-2 py-1 border-b border-slate-50">
+                            <span class="text-slate-400 shrink-0">التخصص:</span>
+                            <span id="info-major" class="font-bold text-navy text-left">-</span>
+                        </div>
+                        <div class="flex justify-between gap-2 py-1 border-b border-slate-50">
+                            <span class="text-slate-400 shrink-0">اللجنة / الصفة:</span>
+                            <span id="info-committee" class="font-bold text-navy">-</span>
+                        </div>
+                        <div class="flex justify-between gap-2 py-1 border-b border-slate-50">
+                            <span class="text-slate-400 shrink-0">رقم الهاتف:</span>
+                            <span id="info-phone" class="font-bold text-navy font-mono">-</span>
+                        </div>
+                        <div class="flex justify-between gap-2 py-1">
+                            <span class="text-slate-400 shrink-0">حالة العضوية:</span>
+                            <span class="font-bold text-emerald-600 flex items-center gap-1">
+                                <i data-lucide="badge-check" class="w-4 h-4"></i> مفعّلة ومعتمدة
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: MEMBERS CHAT SPACE -->
+            <div id="tab-chat" class="tab-view hidden flex-1 flex-col h-full overflow-hidden pb-24">
+                <div class="bg-navy text-white pt-7 pb-4 px-5 rounded-b-3xl shadow-md shrink-0">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-gold/20 border border-gold/40 flex items-center justify-center text-gold-light">
+                                <i data-lucide="messages-square" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-base font-extrabold">فضاء أعضاء النادي</h2>
+                                <p class="text-[11px] text-emerald-400 flex items-center gap-1">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
+                                    <span>غرفة النقاش المباشر وتنسيق الأشغال</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="chat-messages-list" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+                <form id="chat-form" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+                    <input type="text" id="chat-input" required placeholder="اكتب رسالتك لأعضاء النادي..." class="flex-1 bg-slate-100 rounded-2xl py-3 px-4 text-xs font-semibold focus:outline-none focus:bg-white focus:ring-2 focus:ring-navy/20">
+                    <button type="submit" class="w-11 h-11 rounded-2xl bg-navy text-gold-light flex items-center justify-center shadow-md hover:bg-navy-light active:scale-95 transition shrink-0">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- TAB 5: ADMIN DASHBOARD / ACCOUNT SETTINGS -->
+            <div id="tab-admin" class="tab-view hidden flex-1 overflow-y-auto pb-28">
+                <div class="bg-navy text-white pt-7 pb-6 px-5 rounded-b-[2rem] shadow-lg mb-5">
+                    <div id="admin-header-badge" class="flex items-center gap-2 text-gold-light text-xs font-bold mb-1">
+                        <i data-lucide="crown" class="w-4 h-4"></i>
+                        <span>لوحة تحكم قائد النادي</span>
+                    </div>
+                    <h2 id="admin-header-title" class="text-xl font-extrabold">الإدارة والعضويات</h2>
+                    <p id="admin-header-subtitle" class="text-xs text-slate-300 mt-1">قبول طلبات الانضمام، إدارة الأعضاء، ونشر إعلانات النادي.</p>
+                </div>
+
+                <div class="px-5 space-y-6">
+                    <!-- LEADER ONLY SECTION -->
+                    <div id="leader-only-controls" class="hidden space-y-6">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-1.5 h-5 bg-amber-500 rounded-full"></span>
+                                    <h3 class="font-extrabold text-navy text-sm">طلبات الانضمام الجديدة</h3>
+                                </div>
+                                <span id="pending-count-badge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">0</span>
+                            </div>
+                            <div id="admin-pending-list" class="space-y-3"></div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-1.5 h-5 bg-gold rounded-full"></span>
+                                <h3 class="font-extrabold text-navy text-sm">نشر إعلان أو خبر في الرئيسية</h3>
+                            </div>
+                            <form id="admin-post-form" class="space-y-3">
+                                <input type="text" id="post-title" required placeholder="عنوان الإعلان (مثال: اجتماع اللجنة التنفيذية)" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3 text-xs font-bold focus:outline-none focus:border-navy">
+                                <select id="post-category" class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3 text-xs font-bold focus:outline-none focus:border-navy">
+                                    <option value="📢 إعلان رسمي">📢 إعلان رسمي</option>
+                                    <option value="⏱️ دقيقة اقتصاد">⏱️ دقيقة اقتصاد</option>
+                                    <option value="🎓 ورشة تدريبية">🎓 ورشة تدريبية</option>
+                                    <option value="🏛️ ملتقى علمي">🏛️ ملتقى علمي</option>
+                                </select>
+                                <textarea id="post-body" rows="2" required placeholder="نص الإعلان وتفاصيله..." class="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3 text-xs font-semibold focus:outline-none focus:border-navy"></textarea>
+                                <button type="submit" class="w-full py-3 rounded-xl bg-navy text-white font-bold text-xs shadow hover:bg-navy-light transition flex items-center justify-center gap-1.5">
+                                    <i data-lucide="send" class="w-4 h-4 text-gold"></i>
+                                    <span>نشر في الرئيسية</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 flex items-center justify-between">
+                            <div>
+                                <h4 class="text-xs font-extrabold text-navy">السماح للأعضاء بنشر الصور والأشغال</h4>
+                                <p class="text-[11px] text-slate-400 mt-0.5">تفعيل أو حصر النشر في المعرض على القائد فقط</p>
+                            </div>
+                            <button id="toggle-member-gallery-btn" onclick="window.toggleMemberGalleryPermission()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-extrabold transition">
+                                للقائد فقط
+                            </button>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-1.5 h-5 bg-emerald-500 rounded-full"></span>
+                                    <h3 class="font-extrabold text-navy text-sm">سجل أعضاء النادي</h3>
+                                </div>
+                                <span id="active-members-count" class="text-xs font-bold text-slate-400">1 عضو</span>
+                            </div>
+                            <div id="admin-members-list" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- ACCOUNT SETTINGS & LOGOUT -->
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-5 bg-navy rounded-full"></span>
+                            <h3 class="font-extrabold text-navy text-sm">إعدادات الحساب والجلسة</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            مسجل الدخول حالياً بصفتك: <strong id="settings-user-name" class="text-navy">-</strong>
+                        </p>
+                        <button onclick="confirmResetAccount()" class="w-full py-3 rounded-2xl bg-red-50 text-red-600 font-bold text-xs hover:bg-red-100 transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="log-out" class="w-4 h-4"></i>
+                            <span>تسجيل الخروج من الحساب</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLOATING BOTTOM NAVIGATION BAR (5 TABS) -->
+            <div class="fixed bottom-3.5 left-1/2 -translate-x-1/2 w-[94%] max-w-[420px] z-40">
+                <nav class="bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-3xl px-1.5 py-2 bottom-nav-shadow flex items-center justify-around">
+                    <button onclick="switchTab('home')" id="nav-btn-home" class="nav-pill flex-1 py-2 rounded-2xl flex flex-col items-center gap-0.5 bg-navy text-gold-light transition-all">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        <span class="text-[10px] font-bold">الرئيسية</span>
+                    </button>
+                    <button onclick="switchTab('gallery')" id="nav-btn-gallery" class="nav-pill flex-1 py-2 rounded-2xl flex flex-col items-center gap-0.5 text-slate-400 hover:text-navy transition-all">
+                        <i data-lucide="images" class="w-4 h-4"></i>
+                        <span class="text-[10px] font-bold">أشغالنا</span>
+                    </button>
+                    <button onclick="switchTab('card')" id="nav-btn-card" class="nav-pill flex-1 py-2 rounded-2xl flex flex-col items-center gap-0.5 text-slate-400 hover:text-navy transition-all">
+                        <i data-lucide="id-card" class="w-4 h-4"></i>
+                        <span class="text-[10px] font-bold">بطاقتي</span>
+                    </button>
+                    <button onclick="switchTab('chat')" id="nav-btn-chat" class="nav-pill flex-1 py-2 rounded-2xl flex flex-col items-center gap-0.5 text-slate-400 hover:text-navy transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span class="text-[10px] font-bold">الدردشة</span>
+                    </button>
+                    <button onclick="switchTab('admin')" id="nav-btn-admin" class="nav-pill relative flex-1 py-2 rounded-2xl flex flex-col items-center gap-0.5 text-slate-400 hover:text-navy transition-all">
+                        <span id="nav-pending-dot" class="hidden absolute top-1.5 right-3 w-2.5 h-2.5 rounded-full bg-red-500 border-2 border-white animate-ping"></span>
+                        <span id="nav-pending-dot-static" class="hidden absolute top-1.5 right-3 w-2.5 h-2.5 rounded-full bg-red-500 border-2 border-white"></span>
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span id="nav-admin-label" class="text-[10px] font-bold">الإدارة</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
     </div>
-  </header>
 
-  <div id="config-banner" class="hidden bg-amber-50 border-b border-amber-300 px-4 py-2 text-xs text-amber-950 text-center font-bold">
-    تنبيه: ضع رابط ومفتاح Supabase في أعلى الكود ليتم حفظ ومزامنة البيانات بين الأجهزة.
-  </div>
-
-  <main id="auth-screen" class="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
-    <div class="grid md:grid-cols-2 gap-6">
-
-      <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-extrabold text-slate-900">دخول قائد النادي</h2>
-          <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-slate-900 text-amber-300">إدارة</span>
-        </div>
-        <p class="text-xs text-slate-500 mb-4">أدخل بياناتك وكلمة المرور الخاصة بقائد النادي لفتح لوحة الإدارة الكاملة.</p>
-
-        <form id="leader-login-form" onsubmit="handleLeaderLogin(event)" class="space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل</label>
-            <input type="text" id="leader-name" required value="محمد جهاد بوموجر"
-              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-slate-900" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">التخصص</label>
-            <select id="leader-major" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:border-slate-900">
-              <option value="الجذع المشترك كلية العلوم الاقتصادية، التجارية وعلوم التسيير" selected>الجذع المشترك كلية العلوم الاقتصادية، التجارية وعلوم التسيير</option>
-              <option value="محاسبة ومالية">محاسبة ومالية</option>
-              <option value="علوم اقتصادية">علوم اقتصادية</option>
-              <option value="علوم تجارية">علوم تجارية</option>
-              <option value="علوم التسيير">علوم التسيير</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">كلمة مرور قائد النادي</label>
-            <input type="password" id="leader-password" required placeholder="أدخل كلمة المرور"
-              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-slate-900" />
-          </div>
-
-          <p id="leader-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
-            كلمة المرور غير صحيحة. يرجى التحقق والمحاولة مرة أخرى.
-          </p>
-
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold text-sm transition">
-            دخول لوحة قائد النادي
-          </button>
-        </form>
-      </section>
-
-      <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-extrabold text-slate-900">طلب انضمام طالب</h2>
-          <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amber-800">عضوية</span>
-        </div>
-        <p class="text-xs text-slate-500 mb-4">أرسل طلب الانضمام؛ سيظهر لدى قائد النادي للموافقة عليه وتفعيل بطاقتك.</p>
-
-        <form id="student-apply-form" onsubmit="handleStudentApply(event)" class="space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">الاسم واللقب</label>
-            <input type="text" id="student-name" required placeholder="مثال: أمين بن علي"
-              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-slate-900" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">التخصص</label>
-            <select id="student-major" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:border-slate-900">
-              <option value="الجذع المشترك كلية العلوم الاقتصادية، التجارية وعلوم التسيير" selected>الجذع المشترك كلية العلوم الاقتصادية، التجارية وعلوم التسيير</option>
-              <option value="محاسبة ومالية">محاسبة ومالية</option>
-              <option value="علوم اقتصادية">علوم اقتصادية</option>
-              <option value="علوم تجارية">علوم تجارية</option>
-              <option value="علوم التسيير">علوم التسيير</option>
-            </select>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">المستوى الدراسي</label>
-              <select id="student-level" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:border-slate-900">
-                <option value="السنة الأولى (L1)" selected>السنة الأولى (L1)</option>
-                <option value="السنة الثانية (L2)">السنة الثانية (L2)</option>
-                <option value="السنة الثالثة (L3)">السنة الثالثة (L3)</option>
-                <option value="ماستر 1 (M1)">ماستر 1 (M1)</option>
-                <option value="ماستر 2 (M2)">ماستر 2 (M2)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">رقم التسجيل</label>
-              <input type="text" id="student-matricule" required placeholder="مثال: 26310045"
-                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-slate-900" />
-            </div>
-          </div>
-
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition">
-            إرسال طلب الانضمام
-          </button>
-        </form>
-
-        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
-          <input type="text" id="check-matricule" placeholder="أدخل رقم تسجيلك للتحقق من قبول طلبك"
-            class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:border-slate-900" />
-          <button type="button" onclick="checkStudentApproval()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">
-            تحقق ودخول
-          </button>
-        </div>
-
-        <div id="student-status-box" class="hidden mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs"></div>
-      </section>
-
-    </div>
-  </main>
-
-  <div id="workspace-screen" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-
-    <nav class="flex flex-wrap gap-2 mb-6 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
-      <button data-tab="works" onclick="switchTab('works')" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-amber-300">
-        أشغال النادي (صور، فيديو، ملفات، روابط)
-      </button>
-      <button data-tab="card" onclick="switchTab('card')" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100">
-        بطاقة العضوية
-      </button>
-      <button data-tab="chat" onclick="switchTab('chat')" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100">
-        الدردشة والملفات والروابط
-      </button>
-      <button id="leader-tab-btn" data-tab="leader" onclick="switchTab('leader')" class="hidden tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100">
-        لوحة القائد وطلبات الانضمام <span id="pending-count-pill" class="mr-1 px-2 py-0.5 text-[11px] rounded-full bg-rose-600 text-white">0</span>
-      </button>
-    </nav>
-
-    <section id="tab-works" class="tab-panel space-y-6">
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-        <h2 class="text-base font-extrabold text-slate-900 mb-3">إضافة عمل جديد للنادي</h2>
-        <form id="work-form" onsubmit="addWorkItem(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <input type="text" id="work-title" required placeholder="عنوان العمل أو النشاط"
-            class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-
-          <select id="work-type" onchange="toggleWorkInputs()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-            <option value="image">صورة</option>
-            <option value="video">فيديو (ملف أو رابط)</option>
-            <option value="file">ملف (PDF / Word / Excel / عرض)</option>
-            <option value="link">رابط موقع تواصل اجتماعي</option>
-          </select>
-
-          <input type="url" id="work-url" placeholder="رابط (اختياري للفيديو أو التواصل)"
-            class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-
-          <input type="file" id="work-file" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.txt"
-            class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs bg-slate-50" />
-
-          <input type="text" id="work-desc" placeholder="وصف مختصر (اختياري)"
-            class="sm:col-span-2 lg:col-span-3 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-
-          <button type="submit" id="work-submit-btn" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold text-sm py-2 px-4 transition">
-            نشر في أشغال النادي
-          </button>
-        </form>
-      </div>
-
-      <div id="works-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <section id="tab-card" class="tab-panel hidden">
-      <div class="max-w-md mx-auto space-y-4">
-        <p class="text-xs text-center text-slate-500">اضغط على البطاقة لقلبها وعرض رمز التحقق QR</p>
-        <div class="perspective">
-          <div id="member-card" class="flip-inner" onclick="this.classList.toggle('flipped')">
-            <div class="flip-face bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 text-white p-5 flex flex-col justify-between border border-amber-400/40 shadow-lg">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-amber-300">نادي رواد الاقتصاد — EPC</span>
-                <span id="card-role-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold"></span>
-              </div>
-              <div>
-                <h3 id="card-name" class="text-lg font-extrabold"></h3>
-                <p id="card-major" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
-                <p id="card-meta" class="text-[11px] text-amber-200 mt-1"></p>
-              </div>
-              <div class="text-[11px] text-slate-400 flex justify-between">
-                <span>جامعة أحمد زبانة — غليزان</span>
-                <span>الوجه الأمامي</span>
-              </div>
-            </div>
-
-            <div class="flip-face flip-back bg-white text-slate-900 p-5 flex flex-col items-center justify-center border border-slate-300 shadow-lg">
-              <div id="card-qrcode" class="mb-2"></div>
-              <p id="card-qr-text" class="text-[11px] font-bold text-slate-600 text-center"></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-chat" class="tab-panel hidden">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-[520px]">
-        <div class="px-4 py-3 bg-slate-900 text-white text-xs font-bold flex justify-between items-center">
-          <span>فضاء النقاش ومشاركة الملفات والروابط</span>
-          <span id="chat-members-count" class="text-amber-300"></span>
-        </div>
-
-        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50"></div>
-
-        <form id="chat-form" onsubmit="sendChatMessage(event)" class="p-3 bg-white border-t border-slate-200 space-y-2">
-          <div class="flex flex-wrap gap-2">
-            <input type="text" id="chat-text" placeholder="اكتب رسالة..."
-              class="flex-1 min-w-[180px] rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-slate-900" />
-            <input type="url" id="chat-link" placeholder="رابط موقع تواصل اجتماعي (اختياري)"
-              class="w-full sm:w-64 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-slate-900" />
-            <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-amber-300 font-bold text-sm hover:bg-slate-800 transition">
-              إرسال
-            </button>
-          </div>
-          <div class="flex items-center justify-between text-xs text-slate-500">
-            <label class="cursor-pointer inline-flex items-center gap-1.5 font-semibold text-slate-700 hover:text-slate-900">
-              <span>إرفاق ملف أو صورة أو فيديو</span>
-              <input type="file" id="chat-file" class="text-xs" />
-            </label>
-            <span id="chat-file-name" class="truncate max-w-[200px] text-amber-700 font-semibold"></span>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <section id="tab-leader" class="tab-panel hidden space-y-6">
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-        <h2 class="text-base font-extrabold text-slate-900 mb-3">طلبات الانضمام المعلقة</h2>
-        <div id="pending-requests-list" class="space-y-3"></div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-        <h2 class="text-base font-extrabold text-slate-900 mb-3">الأعضاء المقبولون</h2>
-        <div id="approved-members-list" class="space-y-2"></div>
-      </div>
-    </section>
-
-  </div>
-
-  <script>
-    const SUPABASE_URL = "https://oreklksnkmjpztlbfjvy.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_daDZGhNv-LB9YGQNRb9udA_16M_HeAs";
-    const BUCKET_NAME = "epc-files";
-    const LEADER_PASSCODE = "Djihad2007";
-    const SESSION_KEY = "epc_session_v2";
-
-    const isConfigured =
-      !SUPABASE_URL.includes("YOUR_PROJECT_ID") &&
-      !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
-
-    const db = isConfigured
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-      : null;
-
-    let session = null;
-    try {
-      session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-    } catch {
-      session = null;
-    }
-
-    let cache = { requests: [], works: [], messages: [] };
-
-    function saveSession() {
-      if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      else localStorage.removeItem(SESSION_KEY);
-    }
-
-    function escapeHtml(str = "") {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function detectSocialPlatform(url = "") {
-      const u = url.toLowerCase();
-      if (u.includes("facebook.com") || u.includes("fb.watch")) return "فيسبوك";
-      if (u.includes("instagram.com")) return "إنستغرام";
-      if (u.includes("youtube.com") || u.includes("youtu.be")) return "يوتيوب";
-      if (u.includes("tiktok.com")) return "تيك توك";
-      if (u.includes("t.me") || u.includes("telegram")) return "تيليغرام";
-      if (u.includes("linkedin.com")) return "لينكدإن";
-      if (u.includes("x.com") || u.includes("twitter.com")) return "منصة X";
-      return "رابط خارجي";
-    }
-
-    async function uploadFile(file) {
-      if (!db || !file) return { fileName: "", fileUrl: "" };
-      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const path = `${Date.now()}_${cleanName}`;
-      const { error } = await db.storage.from(BUCKET_NAME).upload(path, file);
-      if (error) throw error;
-      const { data } = db.storage.from(BUCKET_NAME).getPublicUrl(path);
-      return { fileName: file.name, fileUrl: data.publicUrl };
-    }
-
-    async function refreshData() {
-      if (!db) return;
-      const [reqRes, workRes, msgRes] = await Promise.all([
-        db.from("club_requests").select("*").order("created_at", { ascending: false }),
-        db.from("club_works").select("*").order("created_at", { ascending: false }),
-        db.from("club_messages").select("*").order("created_at", { ascending: true })
-      ]);
-      if (!reqRes.error) cache.requests = reqRes.data || [];
-      if (!workRes.error) cache.works = workRes.data || [];
-      if (!msgRes.error) cache.messages = msgRes.data || [];
-      updatePendingPill();
-      renderWorks();
-      renderChat();
-      if (session?.role === "leader") renderLeaderTab();
-    }
-
-    function subscribeRealtime() {
-      if (!db) return;
-      db.channel("epc-live")
-        .on("postgres_changes", { event: "*", schema: "public", table: "club_requests" }, refreshData)
-        .on("postgres_changes", { event: "*", schema: "public", table: "club_works" }, refreshData)
-        .on("postgres_changes", { event: "*", schema: "public", table: "club_messages" }, refreshData)
-        .subscribe();
-    }
-
-    function handleLeaderLogin(e) {
-      e.preventDefault();
-      const passInput = document.getElementById("leader-password");
-      const errorBox = document.getElementById("leader-error");
-      const name = document.getElementById("leader-name").value.trim();
-      const major = document.getElementById("leader-major").value;
-
-      if (passInput.value !== LEADER_PASSCODE) {
-        errorBox.classList.remove("hidden");
-        passInput.classList.remove("shake");
-        void passInput.offsetWidth;
-        passInput.classList.add("shake", "border-rose-500");
-        return;
-      }
-
-      errorBox.classList.add("hidden");
-      passInput.classList.remove("border-rose-500");
-      session = {
-        role: "leader",
-        name: name || "قائد النادي",
-        major,
-        level: "قائد النادي",
-        matricule: "LEADER-EPC"
-      };
-      saveSession();
-      renderApp();
-    }
-
-    async function handleStudentApply(e) {
-      e.preventDefault();
-      if (!db) {
-        alert("يرجى إعداد بيانات Supabase أولاً.");
-        return;
-      }
-      const name = document.getElementById("student-name").value.trim();
-      const major = document.getElementById("student-major").value;
-      const level = document.getElementById("student-level").value;
-      const matricule = document.getElementById("student-matricule").value.trim();
-
-      const { error } = await db.from("club_requests").insert({
-        id: "req_" + Date.now(),
-        name,
-        major,
-        level,
-        matricule,
-        status: "pending"
-      });
-
-      const box = document.getElementById("student-status-box");
-      box.classList.remove("hidden");
-      if (error) {
-        box.innerHTML = `<p class="font-bold text-rose-600">تعذر إرسال الطلب: ${escapeHtml(error.message)}</p>`;
-        return;
-      }
-
-      box.innerHTML = `
-        <p class="font-bold text-slate-900">تم إرسال طلبك (${escapeHtml(name)}) إلى قائد النادي.</p>
-        <p class="text-slate-600 mt-1">بعد موافقة القائد، اكتب رقم تسجيلك (<span class="font-bold">${escapeHtml(matricule)}</span>) في خانة التحقق بالأعلى للدخول.</p>
-      `;
-      e.target.reset();
-      document.getElementById("student-major").value = "الجذع المشترك كلية العلوم الاقتصادية، التجارية وعلوم التسيير";
-      await refreshData();
-    }
-
-    async function checkStudentApproval() {
-      if (!db) return;
-      const matricule = document.getElementById("check-matricule").value.trim();
-      if (!matricule) return;
-      await refreshData();
-      const found = cache.requests.find((r) => r.matricule === matricule);
-      const box = document.getElementById("student-status-box");
-      box.classList.remove("hidden");
-
-      if (!found) {
-        box.innerHTML = `<p class="font-bold text-rose-600">لم يتم العثور على طلب بهذا الرقم.</p>`;
-        return;
-      }
-      if (found.status === "pending") {
-        box.innerHTML = `<p class="font-bold text-amber-700">طلبك لا يزال قيد الانتظار عند قائد النادي.</p>`;
-        return;
-      }
-      if (found.status === "rejected") {
-        box.innerHTML = `<p class="font-bold text-rose-600">تم رفض طلب الانضمام.</p>`;
-        return;
-      }
-
-      session = {
-        role: "student",
-        name: found.name,
-        major: found.major,
-        level: found.level,
-        matricule: found.matricule
-      };
-      saveSession();
-      renderApp();
-    }
-
-    async function approveRequest(id) {
-      if (!db) return;
-      await db.from("club_requests").update({ status: "approved" }).eq("id", id);
-      await refreshData();
-    }
-
-    async function rejectRequest(id) {
-      if (!db) return;
-      await db.from("club_requests").update({ status: "rejected" }).eq("id", id);
-      await refreshData();
-    }
-
-    function logoutSession() {
-      session = null;
-      saveSession();
-      renderApp();
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-panel").forEach((el) => el.classList.add("hidden"));
-      document.getElementById("tab-" + tabName).classList.remove("hidden");
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        const active = btn.dataset.tab === tabName;
-        btn.classList.toggle("bg-slate-900", active);
-        btn.classList.toggle("text-amber-300", active);
-        btn.classList.toggle("text-slate-700", !active);
-      });
-      if (tabName === "card") renderCard();
-      if (tabName === "chat") renderChat();
-      if (tabName === "leader") renderLeaderTab();
-    }
-
-    function toggleWorkInputs() {
-      const type = document.getElementById("work-type").value;
-      const fileInput = document.getElementById("work-file");
-      const urlInput = document.getElementById("work-url");
-      if (type === "link") {
-        fileInput.classList.add("hidden");
-        urlInput.required = true;
-        urlInput.placeholder = "أدخل رابط فيسبوك / إنستغرام / يوتيوب / تيك توك...";
-      } else {
-        fileInput.classList.remove("hidden");
-        urlInput.required = false;
-        urlInput.placeholder = type === "video" ? "رابط فيديو (اختياري إذا رفعت ملف فيديو)" : "رابط خارجي (اختياري)";
-      }
-    }
-
-    async function addWorkItem(e) {
-      e.preventDefault();
-      if (!session || !db) return;
-      const title = document.getElementById("work-title").value.trim();
-      const type = document.getElementById("work-type").value;
-      const url = document.getElementById("work-url").value.trim();
-      const description = document.getElementById("work-desc").value.trim();
-      const fileInput = document.getElementById("work-file");
-
-      let fileName = "";
-      let fileUrl = "";
-      if (fileInput.files && fileInput.files[0]) {
-        const uploaded = await uploadFile(fileInput.files[0]);
-        fileName = uploaded.fileName;
-        fileUrl = uploaded.fileUrl;
-      }
-
-      if (!url && !fileUrl) {
-        alert("يرجى اختيار ملف أو إدخال رابط قبل النشر.");
-        return;
-      }
-
-      await db.from("club_works").insert({
-        id: "work_" + Date.now(),
-        title,
-        type,
-        url,
-        file_name: fileName,
-        file_url: fileUrl,
-        description,
-        author: session.name
-      });
-
-      e.target.reset();
-      toggleWorkInputs();
-      await refreshData();
-    }
-
-    async function deleteWorkItem(id) {
-      if (session?.role !== "leader" || !db) return;
-      await db.from("club_works").delete().eq("id", id);
-      await refreshData();
-    }
-
-    function renderWorks() {
-      const container = document.getElementById("works-list");
-      if (!cache.works.length) {
-        container.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 bg-white rounded-2xl p-8 text-center text-sm text-slate-400 border border-dashed border-slate-300">لا توجد أشغال منشورة بعد.</div>`;
-        return;
-      }
-      container.innerHTML = cache.works.map((item) => {
-        let mediaHtml = "";
-        if (item.type === "image" && item.file_url) {
-          mediaHtml = `<img src="${escapeHtml(item.file_url)}" alt="${escapeHtml(item.title)}" class="w-full h-44 object-cover rounded-xl mb-3 bg-slate-100" />`;
-        } else if (item.type === "video") {
-          if (item.file_url) {
-            mediaHtml = `<video src="${escapeHtml(item.file_url)}" controls class="w-full h-44 rounded-xl mb-3 bg-black"></video>`;
-          } else if (item.url) {
-            mediaHtml = `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="block mb-3 p-3 rounded-xl bg-slate-900 text-amber-300 text-xs font-bold text-center">فتح رابط الفيديو الخارجي ↗</a>`;
-          }
-        } else if (item.type === "file" && item.file_url) {
-          mediaHtml = `<a href="${escapeHtml(item.file_url)}" target="_blank" rel="noopener noreferrer" class="block mb-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-slate-900 text-xs font-bold">فتح/تحميل الملف: ${escapeHtml(item.file_name || "ملف")} ↓</a>`;
-        } else if (item.type === "link" && item.url) {
-          mediaHtml = `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="block mb-3 p-3 rounded-xl bg-slate-900 text-white text-xs font-bold">${escapeHtml(detectSocialPlatform(item.url))} — فتح الرابط ↗</a>`;
+    <!-- ==================== SUPABASE & APP LOGIC ==================== -->
+    <script>
+        // 1. CUSTOM EPC SVG EMBLEM
+        const epcLogoSVG = `
+            <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#e2bd56"/>
+                        <stop offset="100%" stop-color="#c59b27"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="48" fill="#0f2537" stroke="url(#goldGrad)" stroke-width="4"/>
+                <path d="M25 65 L40 48 L53 56 L75 32" fill="none" stroke="url(#goldGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <polygon points="75,32 63,33 73,43" fill="#e2bd56"/>
+                <text x="50" y="82" text-anchor="middle" fill="#ffffff" font-family="Cairo, sans-serif" font-weight="900" font-size="16" letter-spacing="1">EPC</text>
+            </svg>
+        `;
+
+        ['loading-logo-container', 'reg-logo', 'home-header-logo', 'card-front-logo'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = epcLogoSVG;
+        });
+
+        // Inject PWA Manifest dynamically for installability & PWABuilder checks
+        const manifestData = {
+            name: "نادي رواد الاقتصاد - EPC",
+            short_name: "رواد الاقتصاد",
+            description: "المنصة الرقمية الرسمية لنادي رواد الاقتصاد بجامعة أحمد زبانة - غليزان",
+            start_url: "./",
+            display: "standalone",
+            background_color: "#0f2537",
+            theme_color: "#0f2537",
+            dir: "rtl",
+            lang: "ar"
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(manifestLink);
+
+        // 2. SUPABASE & CLUB CONFIGURATION
+        const SUPABASE_URL = "https://oreklksnkmjpztlbfjvy.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_daDZGhNv-LB9YGQNRb9udA_16M_HeAs";
+        const STORAGE_BUCKET = "epc-files";
+        const LEADER_PASSWORD = "Djihad2007";
+        const DEFAULT_MAJOR = "الجذع المشترك كلية العلوم الاقتصادية، التجارية وعلوم التسيير";
+
+        let currentUser = null;
+        let uploadedStudentPhoto = "";
+        let uploadedLeaderPhoto = "";
+        let uploadedWorkPhoto = "";
+        let uploadedWorkAttachment = null;
+
+        let allMembers = [];
+        let clubPosts = [];
+        let clubWorks = [];
+        let chatMessages = [];
+        let currentGalleryFilter = 'all';
+        let allowMembersToPostWorks = false;
+        let syncTimer = null;
+
+        // 3. SUPABASE REST & STORAGE HELPERS
+        function sbHeaders(extra = {}) {
+            return {
+                "apikey": SUPABASE_KEY,
+                "Authorization": `Bearer ${SUPABASE_KEY}`,
+                "Content-Type": "application/json",
+                ...extra
+            };
         }
 
-        const deleteBtn = session?.role === "leader"
-          ? `<button onclick="deleteWorkItem('${item.id}')" class="text-xs text-rose-600 font-bold hover:underline">حذف</button>`
-          : "";
-
-        return `
-          <article class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <h3 class="font-extrabold text-sm text-slate-900">${escapeHtml(item.title)}</h3>
-                ${deleteBtn}
-              </div>
-              ${mediaHtml}
-              ${item.description ? `<p class="text-xs text-slate-600 mb-2">${escapeHtml(item.description)}</p>` : ""}
-            </div>
-            <div class="text-[11px] text-slate-400 border-t border-slate-100 pt-2 flex justify-between">
-              <span>بواسطة: ${escapeHtml(item.author)}</span>
-              <span>${new Date(item.created_at).toLocaleString("ar-DZ")}</span>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function renderCard() {
-      if (!session) return;
-      document.getElementById("card-name").textContent = session.name;
-      document.getElementById("card-major").textContent = session.major;
-      document.getElementById("card-meta").textContent = `${session.level} | رقم: ${session.matricule}`;
-      document.getElementById("card-role-badge").textContent = session.role === "leader" ? "قائد النادي" : "عضو معتمد";
-      const qrBox = document.getElementById("card-qrcode");
-      qrBox.innerHTML = "";
-      const payload = `EPC|${session.role}|${session.name}|${session.matricule}`;
-      new QRCode(qrBox, { text: payload, width: 110, height: 110 });
-      document.getElementById("card-qr-text").textContent = payload;
-    }
-
-    document.getElementById("chat-file").addEventListener("change", (e) => {
-      const f = e.target.files?.[0];
-      document.getElementById("chat-file-name").textContent = f ? f.name : "";
-    });
-
-    async function sendChatMessage(e) {
-      e.preventDefault();
-      if (!session || !db) return;
-      const text = document.getElementById("chat-text").value.trim();
-      const link = document.getElementById("chat-link").value.trim();
-      const fileInput = document.getElementById("chat-file");
-
-      let fileName = "";
-      let fileUrl = "";
-      if (fileInput.files && fileInput.files[0]) {
-        const uploaded = await uploadFile(fileInput.files[0]);
-        fileName = uploaded.fileName;
-        fileUrl = uploaded.fileUrl;
-      }
-
-      if (!text && !link && !fileUrl) return;
-
-      await db.from("club_messages").insert({
-        id: "msg_" + Date.now(),
-        sender: session.name,
-        role: session.role,
-        text,
-        link,
-        file_name: fileName,
-        file_url: fileUrl
-      });
-
-      e.target.reset();
-      document.getElementById("chat-file-name").textContent = "";
-      await refreshData();
-    }
-
-    function renderChat() {
-      const box = document.getElementById("chat-messages");
-      const approvedCount = cache.requests.filter((r) => r.status === "approved").length + 1;
-      document.getElementById("chat-members-count").textContent = `الأعضاء النشطون: ${approvedCount}`;
-
-      if (!cache.messages.length) {
-        box.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">لا توجد رسائل بعد.</p>`;
-        return;
-      }
-
-      box.innerHTML = cache.messages.map((m) => {
-        const roleTag = m.role === "leader"
-          ? `<span class="text-[10px] px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold">قائد النادي</span>`
-          : `<span class="text-[10px] px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold">عضو</span>`;
-        const linkHtml = m.link
-          ? `<a href="${escapeHtml(m.link)}" target="_blank" rel="noopener noreferrer" class="mt-2 block text-xs font-bold text-blue-700 underline break-all">${escapeHtml(detectSocialPlatform(m.link))}: ${escapeHtml(m.link)}</a>`
-          : "";
-        let fileHtml = "";
-        if (m.file_url) {
-          const lower = (m.file_name || "").toLowerCase();
-          if (/\.(png|jpe?g|gif|webp)$/.test(lower)) {
-            fileHtml = `<img src="${escapeHtml(m.file_url)}" alt="${escapeHtml(m.file_name)}" class="mt-2 max-h-40 rounded-lg border border-slate-200" />`;
-          } else if (/\.(mp4|webm|mov|ogg)$/.test(lower)) {
-            fileHtml = `<video src="${escapeHtml(m.file_url)}" controls class="mt-2 max-h-44 rounded-lg bg-black"></video>`;
-          } else {
-            fileHtml = `<a href="${escapeHtml(m.file_url)}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-block text-xs font-bold bg-amber-100 text-slate-900 px-3 py-1.5 rounded-lg">تحميل: ${escapeHtml(m.file_name || "ملف")} ↓</a>`;
-          }
+        async function sbSelect(table, orderBy = "created_at.desc") {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*&order=${orderBy}`, {
+                headers: sbHeaders()
+            });
+            if (!res.ok) throw new Error(`Select ${table}: ${res.status}`);
+            return await res.json();
         }
-        return `
-          <div class="bg-white rounded-xl p-3 border border-slate-200">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-extrabold text-slate-900">${escapeHtml(m.sender)}</span>
-                ${roleTag}
-              </div>
-              <span class="text-[11px] text-slate-400">${new Date(m.created_at).toLocaleTimeString("ar-DZ", { hour: "2-digit", minute: "2-digit" })}</span>
-            </div>
-            ${m.text ? `<p class="text-sm text-slate-700 whitespace-pre-line">${escapeHtml(m.text)}</p>` : ""}
-            ${linkHtml}
-            ${fileHtml}
-          </div>
-        `;
-      }).join("");
-      box.scrollTop = box.scrollHeight;
-    }
 
-    function updatePendingPill() {
-      const count = cache.requests.filter((r) => r.status === "pending").length;
-      document.getElementById("pending-count-pill").textContent = count;
-    }
+        async function sbUpsert(table, row) {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?on_conflict=id`, {
+                method: "POST",
+                headers: sbHeaders({ "Prefer": "resolution=merge-duplicates,return=representation" }),
+                body: JSON.stringify(row)
+            });
+            if (!res.ok) throw new Error(`Upsert ${table}: ${res.status}`);
+            return await res.json();
+        }
 
-    function renderLeaderTab() {
-      updatePendingPill();
-      const pending = cache.requests.filter((r) => r.status === "pending");
-      const approved = cache.requests.filter((r) => r.status === "approved");
+        async function sbInsert(table, row) {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+                method: "POST",
+                headers: sbHeaders({ "Prefer": "return=representation" }),
+                body: JSON.stringify(row)
+            });
+            if (!res.ok) throw new Error(`Insert ${table}: ${res.status}`);
+            return await res.json();
+        }
 
-      const pendingBox = document.getElementById("pending-requests-list");
-      pendingBox.innerHTML = pending.length
-        ? pending.map((r) => `
-          <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div>
-              <p class="text-sm font-extrabold text-slate-900">${escapeHtml(r.name)}</p>
-              <p class="text-xs text-slate-600">${escapeHtml(r.major)} — ${escapeHtml(r.level)} — رقم: ${escapeHtml(r.matricule)}</p>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="approveRequest('${r.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">قبول</button>
-              <button onclick="rejectRequest('${r.id}')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">رفض</button>
-            </div>
-          </div>
-        `).join("")
-        : `<p class="text-xs text-slate-400">لا توجد طلبات انضمام معلقة حالياً.</p>`;
+        async function sbPatch(table, id, patch) {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
+                method: "PATCH",
+                headers: sbHeaders({ "Prefer": "return=representation" }),
+                body: JSON.stringify(patch)
+            });
+            if (!res.ok) throw new Error(`Patch ${table}: ${res.status}`);
+            return await res.json();
+        }
 
-      const approvedBox = document.getElementById("approved-members-list");
-      approvedBox.innerHTML = approved.length
-        ? approved.map((m) => `
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-900">${escapeHtml(m.name)} (${escapeHtml(m.matricule)})</span>
-            <span class="text-slate-600">${escapeHtml(m.major)}</span>
-          </div>
-        `).join("")
-        : `<p class="text-xs text-slate-400">لم يتم قبول أي عضو بعد.</p>`;
-    }
+        async function sbDelete(table, id) {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
+                method: "DELETE",
+                headers: sbHeaders()
+            });
+            if (!res.ok) throw new Error(`Delete ${table}: ${res.status}`);
+        }
 
-    async function renderApp() {
-      document.getElementById("config-banner").classList.toggle("hidden", isConfigured);
-      const authScreen = document.getElementById("auth-screen");
-      const workspace = document.getElementById("workspace-screen");
-      const badge = document.getElementById("session-badge");
-      const logoutBtn = document.getElementById("logout-btn");
-      const leaderTabBtn = document.getElementById("leader-tab-btn");
+        async function uploadToEpcFiles(fileOrDataUrl, folder = "uploads", filenameHint = "file.jpg") {
+            let blob;
+            let safeName = `${Date.now()}-${Math.floor(Math.random() * 10000)}-${filenameHint.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
 
-      if (!session) {
-        authScreen.classList.remove("hidden");
-        workspace.classList.add("hidden");
-        badge.classList.add("hidden");
-        logoutBtn.classList.add("hidden");
-        return;
-      }
+            if (typeof fileOrDataUrl === "string" && fileOrDataUrl.startsWith("data:")) {
+                const arr = fileOrDataUrl.split(",");
+                const mime = arr[0].match(/:(.*?);/)[1];
+                const bstr = atob(arr[1]);
+                let n = bstr.length;
+                const u8arr = new Uint8Array(n);
+                while (n--) u8arr[n] = bstr.charCodeAt(n);
+                blob = new Blob([u8arr], { type: mime });
+            } else {
+                blob = fileOrDataUrl;
+                safeName = `${Date.now()}-${Math.floor(Math.random() * 10000)}-${fileOrDataUrl.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+            }
 
-      authScreen.classList.add("hidden");
-      workspace.classList.remove("hidden");
-      badge.classList.remove("hidden");
-      logoutBtn.classList.remove("hidden");
+            const objectPath = `${folder}/${safeName}`;
+            const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${STORAGE_BUCKET}/${objectPath}`, {
+                method: "POST",
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`,
+                    "Content-Type": blob.type || "application/octet-stream",
+                    "x-upsert": "true"
+                },
+                body: blob
+            });
 
-      const isLeader = session.role === "leader";
-      badge.textContent = `${session.name} (${isLeader ? "قائد النادي" : "عضو"})`;
-      leaderTabBtn.classList.toggle("hidden", !isLeader);
+            if (res.ok) {
+                return `${SUPABASE_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${objectPath}`;
+            }
+            return typeof fileOrDataUrl === "string" ? fileOrDataUrl : "";
+        }
 
-      await refreshData();
-      subscribeRealtime();
-      switchTab("works");
-    }
+        // 4. IMAGE COMPRESSION HELPER
+        function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
 
-    renderApp();
-  </script>
+        // 5. NORMALIZATION & SYNC WITH SUPABASE + LOCAL CACHE
+        function normalizeMember(row) {
+            return {
+                uid: row.id || row.uid,
+                name: row.name || "",
+                major: row.major || DEFAULT_MAJOR,
+                level: row.level || "السنة الأولى (L1)",
+                committee: row.committee || "عضو عام",
+                studentId: row.student_id || row.studentId || "",
+                phone: row.phone || "",
+                photo: row.photo || "",
+                role: row.role || "member",
+                status: row.status || "pending",
+                serial: row.serial || "EPC-2026-001",
+                createdAt: Number(row.created_at || row.createdAt || Date.now())
+            };
+        }
+
+        function saveLocalCache() {
+            localStorage.setItem('epc_sb_members', JSON.stringify(allMembers));
+            localStorage.setItem('epc_sb_posts', JSON.stringify(clubPosts));
+            localStorage.setItem('epc_sb_works', JSON.stringify(clubWorks));
+            localStorage.setItem('epc_sb_chat', JSON.stringify(chatMessages));
+            localStorage.setItem('epc_sb_allow_works', String(allowMembersToPostWorks));
+        }
+
+        function loadLocalCache() {
+            allMembers = JSON.parse(localStorage.getItem('epc_sb_members') || '[]');
+            clubPosts = JSON.parse(localStorage.getItem('epc_sb_posts') || '[]');
+            clubWorks = JSON.parse(localStorage.getItem('epc_sb_works') || '[]');
+            chatMessages = JSON.parse(localStorage.getItem('epc_sb_chat') || '[]');
+            allowMembersToPostWorks = localStorage.getItem('epc_sb_allow_works') === 'true';
+        }
+
+        async function syncAllFromSupabase(silent = false) {
+            try {
+                const [membersData, postsData, worksData, messagesData] = await Promise.all([
+                    sbSelect("members", "created_at.desc").catch(() => null),
+                    sbSelect("posts", "created_at.desc").catch(() => null),
+                    sbSelect("works", "created_at.desc").catch(() => null),
+                    sbSelect("messages", "created_at.asc").catch(() => null)
+                ]);
+
+                if (Array.isArray(membersData)) {
+                    allMembers = membersData.map(normalizeMember);
+                }
+                if (Array.isArray(postsData)) {
+                    clubPosts = postsData.map(p => ({
+                        id: p.id,
+                        title: p.title,
+                        category: p.category,
+                        body: p.body,
+                        author: p.author || "قائد النادي",
+                        date: p.date_label || p.date || "الآن",
+                        likes: Number(p.likes || 0),
+                        timestamp: Number(p.created_at || Date.now())
+                    }));
+                }
+                if (Array.isArray(worksData)) {
+                    clubWorks = worksData.map(w => ({
+                        id: w.id,
+                        title: w.title,
+                        category: w.category,
+                        date: w.work_date || w.date || "",
+                        desc: w.description || w.desc || "",
+                        image: w.image_url || w.image || "",
+                        attachmentUrl: w.attachment_url || "",
+                        author: w.author || "قائد النادي",
+                        likes: Number(w.likes || 0),
+                        timestamp: Number(w.created_at || Date.now())
+                    }));
+                }
+                if (Array.isArray(messagesData)) {
+                    chatMessages = messagesData.map(m => ({
+                        id: m.id,
+                        senderUid: m.sender_uid || m.senderUid,
+                        senderName: m.sender_name || m.senderName,
+                        role: m.role || "member",
+                        text: m.text,
+                        time: m.time_label || m.time || "",
+                        timestamp: Number(m.created_at || Date.now())
+                    }));
+                }
+
+                // Check club settings row if exists
+                try {
+                    const res = await fetch(`${SUPABASE_URL}/rest/v1/club_settings?id=eq.main&select=*`, { headers: sbHeaders() });
+                    if (res.ok) {
+                        const rows = await res.json();
+                        if (rows[0] && typeof rows[0].allow_member_works === "boolean") {
+                            allowMembersToPostWorks = rows[0].allow_member_works;
+                        }
+                    }
+                } catch (_) {}
+
+                saveLocalCache();
+
+                if (currentUser) {
+                    const found = allMembers.find(m => m.uid === currentUser.uid);
+                    if (found) {
+                        const prevStatus = currentUser.status;
+                        currentUser = found;
+                        localStorage.setItem('epc_sb_active_user', JSON.stringify(currentUser));
+                        if (!silent && prevStatus !== found.status) {
+                            routeUserScreen();
+                            if (found.status === 'approved') {
+                                showToast("مبارك! تمت الموافقة على انضمامك من طرف قائد النادي 🎉");
+                            }
+                        }
+                    }
+                }
+
+                renderAllViews();
+                if (currentUser && currentUser.status === 'approved') {
+                    populateUserUI();
+                }
+            } catch (err) {
+                console.warn("Sync warning:", err);
+            }
+        }
+
+        async function initApp() {
+            lucide.createIcons();
+            const workDateInput = document.getElementById('work-date');
+            if (workDateInput) workDateInput.value = new Date().toISOString().split('T')[0];
+
+            loadLocalCache();
+
+            const savedProfile = localStorage.getItem('epc_sb_active_user');
+            if (savedProfile) {
+                currentUser = JSON.parse(savedProfile);
+            }
+
+            await syncAllFromSupabase(true);
+
+            if (syncTimer) clearInterval(syncTimer);
+            syncTimer = setInterval(() => syncAllFromSupabase(false), 6000);
+
+            setTimeout(() => {
+                routeUserScreen();
+            }, 700);
+        }
+
+        // 6. GATEWAY SWITCHING & AUTHENTICATION
+        window.switchGateMode = function(mode) {
+            const leaderTab = document.getElementById('gate-tab-leader');
+            const studentTab = document.getElementById('gate-tab-student');
+            const leaderForm = document.getElementById('leader-login-form');
+            const studentForm = document.getElementById('register-form');
+
+            if (mode === 'leader') {
+                leaderTab.classList.add('bg-navy', 'text-gold-light', 'shadow-sm');
+                leaderTab.classList.remove('text-slate-500');
+                studentTab.classList.remove('bg-navy', 'text-gold-light', 'shadow-sm');
+                studentTab.classList.add('text-slate-500');
+                leaderForm.classList.remove('hidden');
+                studentForm.classList.add('hidden');
+            } else {
+                studentTab.classList.add('bg-navy', 'text-gold-light', 'shadow-sm');
+                studentTab.classList.remove('text-slate-500');
+                leaderTab.classList.remove('bg-navy', 'text-gold-light', 'shadow-sm');
+                leaderTab.classList.add('text-slate-500');
+                studentForm.classList.remove('hidden');
+                leaderForm.classList.add('hidden');
+            }
+        };
+
+        document.getElementById('leader-photo-input').addEventListener('change', async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            uploadedLeaderPhoto = await compressImageFile(file, 400, 0.75);
+            document.getElementById('leader-photo-preview').innerHTML = `<img src="${uploadedLeaderPhoto}" class="w-full h-full object-cover">`;
+        });
+
+        document.getElementById('reg-photo-input').addEventListener('change', async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            uploadedStudentPhoto = await compressImageFile(file, 400, 0.75);
+            document.getElementById('reg-photo-preview').innerHTML = `<img src="${uploadedStudentPhoto}" class="w-full h-full object-cover">`;
+        });
+
+        document.getElementById('work-photo-input').addEventListener('change', async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            uploadedWorkPhoto = await compressImageFile(file, 900, 0.78);
+            document.getElementById('work-photo-preview').innerHTML = `
+                <img src="${uploadedWorkPhoto}" class="w-full max-h-48 object-cover rounded-xl shadow">
+                <span class="text-[11px] font-bold text-emerald-700 mt-2">✓ تم تجهيز الصورة بنجاح (اضغط للتغيير)</span>
+            `;
+        });
+
+        document.getElementById('work-attachment-input').addEventListener('change', function(e) {
+            uploadedWorkAttachment = e.target.files[0] || null;
+        });
+
+        // LEADER LOGIN SUBMIT (Password: Djihad2007)
+        document.getElementById('leader-login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const password = document.getElementById('leader-password-input').value.trim();
+            if (password !== LEADER_PASSWORD) {
+                showToast("كلمة مرور قائد النادي غير صحيحة!", "error");
+                return;
+            }
+
+            const btn = document.getElementById('leader-submit-btn');
+            btn.disabled = true;
+
+            const name = document.getElementById('leader-name-input').value.trim() || "بوموجر محمد جهاد";
+            const major = document.getElementById('leader-major-input').value.trim() || DEFAULT_MAJOR;
+            const phone = document.getElementById('leader-phone-input').value.trim() || "0774307259";
+
+            let photoUrl = uploadedLeaderPhoto;
+            if (uploadedLeaderPhoto && uploadedLeaderPhoto.startsWith("data:")) {
+                photoUrl = await uploadToEpcFiles(uploadedLeaderPhoto, "avatars", "leader.jpg");
+            } else {
+                const existing = allMembers.find(m => m.uid === 'leader-epc-master');
+                if (existing && existing.photo) photoUrl = existing.photo;
+            }
+
+            const uid = 'leader-epc-master';
+            const leaderProfile = {
+                uid,
+                name,
+                major,
+                level: 'قائد النادي',
+                committee: 'الإدارة العامة للنادي',
+                studentId: 'LEADER-01',
+                phone,
+                photo: photoUrl,
+                role: 'leader',
+                status: 'approved',
+                serial: 'EPC-2026-001',
+                createdAt: Date.now()
+            };
+
+            currentUser = leaderProfile;
+            localStorage.setItem('epc_sb_active_user', JSON.stringify(leaderProfile));
+
+            try {
+                await sbUpsert("members", {
+                    id: uid,
+                    name,
+                    major,
+                    level: 'قائد النادي',
+                    committee: 'الإدارة العامة للنادي',
+                    student_id: 'LEADER-01',
+                    phone,
+                    photo: photoUrl,
+                    role: 'leader',
+                    status: 'approved',
+                    serial: 'EPC-2026-001',
+                    created_at: Date.now()
+                });
+                await syncAllFromSupabase(true);
+            } catch (err) {
+                console.warn("Supabase member upsert fallback:", err);
+                const idx = allMembers.findIndex(m => m.uid === uid);
+                if (idx !== -1) allMembers[idx] = leaderProfile;
+                else allMembers.unshift(leaderProfile);
+                saveLocalCache();
+            }
+
+            btn.disabled = false;
+            showToast(`أهلاً بك قائد النادي ${name} 👑`);
+            routeUserScreen();
+        });
+
+        // STUDENT MEMBERSHIP APPLICATION SUBMIT
+        document.getElementById('register-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('reg-submit-btn');
+            btn.disabled = true;
+
+            const name = document.getElementById('reg-name').value.trim();
+            const major = document.getElementById('reg-major').value;
+            const level = document.getElementById('reg-level').value;
+            const committee = document.getElementById('reg-committee').value;
+            const studentId = document.getElementById('reg-student-id').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+
+            let photoUrl = uploadedStudentPhoto;
+            if (uploadedStudentPhoto && uploadedStudentPhoto.startsWith("data:")) {
+                photoUrl = await uploadToEpcFiles(uploadedStudentPhoto, "avatars", "member.jpg");
+            }
+
+            const uid = 'student-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+            const serial = 'EPC-2026-' + String(Math.floor(100 + Math.random() * 899));
+            const nowTs = Date.now();
+
+            const newStudent = {
+                uid,
+                name,
+                major,
+                level,
+                committee,
+                studentId,
+                phone,
+                photo: photoUrl,
+                role: 'member',
+                status: 'pending',
+                serial,
+                createdAt: nowTs
+            };
+
+            currentUser = newStudent;
+            localStorage.setItem('epc_sb_active_user', JSON.stringify(newStudent));
+
+            try {
+                await sbInsert("members", {
+                    id: uid,
+                    name,
+                    major,
+                    level,
+                    committee,
+                    student_id: studentId,
+                    phone,
+                    photo: photoUrl,
+                    role: 'member',
+                    status: 'pending',
+                    serial,
+                    created_at: nowTs
+                });
+                await syncAllFromSupabase(true);
+            } catch (err) {
+                console.warn("Supabase student insert fallback:", err);
+                allMembers.unshift(newStudent);
+                saveLocalCache();
+            }
+
+            btn.disabled = false;
+            showToast("تم إرسال طلب انضمامك لقائد النادي بنجاح!");
+            routeUserScreen();
+        });
+
+        window.checkApprovalNow = async function() {
+            if (!currentUser) return;
+            await syncAllFromSupabase(true);
+            if (currentUser.status === 'approved') {
+                showToast("تمت الموافقة على عضويتك! مرحباً بك 🎉");
+                routeUserScreen();
+            } else {
+                showToast("طلبك لا يزال قيد المراجعة من طرف قائد النادي", "error");
+            }
+        };
+
+        window.cancelPendingAndBack = function() {
+            localStorage.removeItem('epc_sb_active_user');
+            currentUser = null;
+            routeUserScreen();
+        };
+
+        // 7. SCREEN ROUTING & UI POPULATION
+        function routeUserScreen() {
+            const screens = ['screen-loading', 'screen-register', 'screen-pending', 'screen-banned', 'screen-main'];
+            screens.forEach(s => {
+                const el = document.getElementById(s);
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            });
+
+            if (!currentUser) {
+                const reg = document.getElementById('screen-register');
+                reg.classList.remove('hidden');
+                reg.classList.add('flex');
+                return;
+            }
+
+            if (currentUser.status === 'banned') {
+                const ban = document.getElementById('screen-banned');
+                ban.classList.remove('hidden');
+                ban.classList.add('flex');
+                return;
+            }
+
+            if (currentUser.status === 'pending') {
+                document.getElementById('pending-user-name').textContent = currentUser.name;
+                document.getElementById('pending-user-major').textContent = `${currentUser.major} - ${currentUser.level}`;
+                document.getElementById('pending-user-committee').textContent = currentUser.committee || 'عضو عام';
+                document.getElementById('pending-user-id').textContent = currentUser.studentId;
+                const pend = document.getElementById('screen-pending');
+                pend.classList.remove('hidden');
+                pend.classList.add('flex');
+                return;
+            }
+
+            const main = document.getElementById('screen-main');
+            main.classList.remove('hidden');
+            main.classList.add('flex');
+            populateUserUI();
+            renderAllViews();
+        }
+
+        function populateUserUI() {
+            if (!currentUser) return;
+            const isLeader = currentUser.role === 'leader';
+
+            document.getElementById('home-user-greeting').textContent = currentUser.name;
+            document.getElementById('settings-user-name').textContent = `${currentUser.name} (${isLeader ? 'قائد النادي' : 'عضو معتمد'})`;
+            document.getElementById('home-role-badge').textContent = isLeader ? '👑 قائد النادي' : '✓ عضو معتمد';
+
+            const leaderControls = document.getElementById('leader-only-controls');
+            const homeQuickPub = document.getElementById('home-quick-publish-btn');
+            const navAdminLabel = document.getElementById('nav-admin-label');
+            const adminHeaderTitle = document.getElementById('admin-header-title');
+            const adminHeaderSubtitle = document.getElementById('admin-header-subtitle');
+
+            if (isLeader) {
+                leaderControls.classList.remove('hidden');
+                homeQuickPub.classList.remove('hidden');
+                navAdminLabel.textContent = 'الإدارة';
+                adminHeaderTitle.textContent = 'لوحة تحكم قائد النادي';
+                adminHeaderSubtitle.textContent = 'إدارة طلبات الانضمام، الأعضاء، ونشر إعلانات النادي.';
+            } else {
+                leaderControls.classList.add('hidden');
+                homeQuickPub.classList.add('hidden');
+                navAdminLabel.textContent = 'حسابي';
+                adminHeaderTitle.textContent = 'إعدادات العضوية';
+                adminHeaderSubtitle.textContent = 'معلومات حسابك في نادي رواد الاقتصاد.';
+            }
+
+            updateGalleryPermissionUI();
+
+            document.getElementById('card-member-name').textContent = currentUser.name;
+            document.getElementById('card-member-major').textContent = currentUser.major;
+            document.getElementById('card-member-level').textContent = currentUser.level;
+            document.getElementById('card-serial-id').textContent = currentUser.serial || 'EPC-2026-001';
+            document.getElementById('card-back-student-id').textContent = `SERIAL: ${currentUser.serial} | REG: ${currentUser.studentId}`;
+            document.getElementById('card-role-pill').textContent = isLeader ? '👑 قائد النادي' : 'عضو معتمد';
+
+            document.getElementById('info-serial-id').textContent = currentUser.serial || 'EPC-2026-001';
+            document.getElementById('info-major').textContent = currentUser.major || DEFAULT_MAJOR;
+            document.getElementById('info-committee').textContent = currentUser.committee || (isLeader ? 'الإدارة العامة' : 'عضو نشط');
+            document.getElementById('info-phone').textContent = currentUser.phone;
+
+            const photoImg = document.getElementById('card-member-photo');
+            const photoPlaceholder = document.getElementById('card-member-placeholder');
+            if (currentUser.photo) {
+                photoImg.src = currentUser.photo;
+                photoImg.classList.remove('hidden');
+                photoPlaceholder.classList.add('hidden');
+            } else {
+                photoImg.classList.add('hidden');
+                photoPlaceholder.classList.remove('hidden');
+            }
+
+            const qrContainer = document.getElementById('member-qrcode');
+            qrContainer.innerHTML = '';
+            new QRCode(qrContainer, {
+                text: `EPC-RELIZANE|${currentUser.serial}|${currentUser.name}|${currentUser.role.toUpperCase()}`,
+                width: 108,
+                height: 108,
+                colorDark: "#0f2537",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        }
+
+        function updateGalleryPermissionUI() {
+            const isLeader = currentUser?.role === 'leader';
+            const addBtn = document.getElementById('gallery-add-btn');
+            if (isLeader || allowMembersToPostWorks) {
+                addBtn.classList.remove('hidden');
+            } else {
+                addBtn.classList.add('hidden');
+            }
+
+            const permBtn = document.getElementById('toggle-member-gallery-btn');
+            if (permBtn) {
+                if (allowMembersToPostWorks) {
+                    permBtn.textContent = 'مسموح للجميع ✓';
+                    permBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-extrabold transition';
+                } else {
+                    permBtn.textContent = 'للقائد فقط';
+                    permBtn.className = 'px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-extrabold transition';
+                }
+            }
+        }
+
+        window.toggleMemberGalleryPermission = async function() {
+            allowMembersToPostWorks = !allowMembersToPostWorks;
+            saveLocalCache();
+            updateGalleryPermissionUI();
+            try {
+                await fetch(`${SUPABASE_URL}/rest/v1/club_settings?on_conflict=id`, {
+                    method: "POST",
+                    headers: sbHeaders({ "Prefer": "resolution=merge-duplicates" }),
+                    body: JSON.stringify({ id: "main", allow_member_works: allowMembersToPostWorks })
+                });
+            } catch (_) {}
+            showToast(allowMembersToPostWorks ? "تم السماح لجميع الأعضاء بنشر الصور والأشغال" : "تم حصر نشر الصور والأشغال على قائد النادي");
+        };
+
+        // 8. TAB NAVIGATION & 3D CARD FLIP
+        window.switchTab = function(tabName) {
+            document.querySelectorAll('.tab-view').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            });
+
+            const activeTab = document.getElementById('tab-' + tabName);
+            if (activeTab) {
+                activeTab.classList.remove('hidden');
+                if (tabName === 'chat') activeTab.classList.add('flex');
+            }
+
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                btn.classList.remove('bg-navy', 'text-gold-light');
+                btn.classList.add('text-slate-400');
+            });
+
+            const activeBtn = document.getElementById('nav-btn-' + tabName);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-navy', 'text-gold-light');
+                activeBtn.classList.remove('text-slate-400');
+            }
+
+            if (tabName === 'chat') {
+                const chatBox = document.getElementById('chat-messages-list');
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        };
+
+        window.toggleCardFlip = function() {
+            document.getElementById('flip-card-inner').classList.toggle('is-flipped');
+        };
+
+        // 9. RENDER ALL SECTIONS
+        function renderAllViews() {
+            renderPosts();
+            renderGallery();
+            renderChat();
+            renderAdminLists();
+            updateStats();
+            lucide.createIcons();
+        }
+
+        function updateStats() {
+            const approvedCount = allMembers.filter(m => m.status === 'approved').length;
+            document.getElementById('stat-total-members').textContent = Math.max(approvedCount, currentUser?.status === 'approved' ? 1 : 0);
+            document.getElementById('stat-total-works').textContent = clubWorks.length;
+            document.getElementById('stat-total-posts').textContent = clubPosts.length;
+        }
+
+        function renderPosts() {
+            const container = document.getElementById('home-posts-list');
+            const isLeader = currentUser?.role === 'leader';
+
+            if (clubPosts.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-8 text-center border border-dashed border-slate-200 space-y-3">
+                        <div class="w-14 h-14 rounded-2xl bg-gold-soft text-gold-dark flex items-center justify-center mx-auto">
+                            <i data-lucide="megaphone" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-navy">لا توجد إعلانات منشورة بعد</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            هذه المساحة مخصصة لإعلانات نادي رواد الاقتصاد وسلسلة دقيقة اقتصاد.
+                        </p>
+                        ${isLeader ? `
+                            <button onclick="switchTab('admin')" class="mt-2 px-4 py-2.5 rounded-xl bg-navy text-gold-light text-xs font-extrabold shadow">
+                                + نشر أول إعلان للنادي
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = clubPosts.map(post => `
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3 animate-slide-up">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-gold-soft text-gold-dark text-[11px] font-extrabold">${post.category}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] text-slate-400 font-semibold">${post.date || 'الآن'}</span>
+                            ${isLeader ? `
+                                <button onclick="window.deletePost('${post.id}')" class="text-slate-300 hover:text-red-500 transition" title="حذف الإعلان">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                    <h3 class="text-base font-extrabold text-navy leading-snug">${post.title}</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">${post.body}</p>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400 font-bold">👑 ${post.author}</span>
+                        <button onclick="window.toggleLikePost('${post.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition bg-slate-50 text-slate-600 hover:bg-red-50 hover:text-red-600">
+                            <i data-lucide="heart" class="w-3.5 h-3.5 text-red-500"></i>
+                            <span>${post.likes || 0}</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        document.getElementById('admin-post-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const title = document.getElementById('post-title').value.trim();
+            const category = document.getElementById('post-category').value;
+            const body = document.getElementById('post-body').value.trim();
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('ar-DZ', { day: 'numeric', month: 'short' });
+            const id = 'post-' + Date.now();
+            const ts = Date.now();
+
+            const newPost = {
+                id,
+                title,
+                category,
+                body,
+                author: currentUser?.name || 'قائد النادي',
+                date: dateStr,
+                likes: 0,
+                timestamp: ts
+            };
+
+            clubPosts.unshift(newPost);
+            saveLocalCache();
+            renderPosts();
+            updateStats();
+
+            try {
+                await sbInsert("posts", {
+                    id,
+                    title,
+                    category,
+                    body,
+                    author: newPost.author,
+                    date_label: dateStr,
+                    likes: 0,
+                    created_at: ts
+                });
+            } catch (err) {
+                console.warn("Post sync fallback:", err);
+            }
+
+            e.target.reset();
+            showToast("تم نشر الإعلان في الرئيسية بنجاح ✓");
+            switchTab('home');
+        });
+
+        window.toggleLikePost = async function(postId) {
+            const post = clubPosts.find(p => p.id === postId);
+            if (!post) return;
+            const newLikes = (post.likes || 0) + 1;
+            post.likes = newLikes;
+            saveLocalCache();
+            renderPosts();
+            try {
+                await sbPatch("posts", postId, { likes: newLikes });
+            } catch (_) {}
+        };
+
+        window.deletePost = async function(postId) {
+            clubPosts = clubPosts.filter(p => p.id !== postId);
+            saveLocalCache();
+            renderPosts();
+            updateStats();
+            try {
+                await sbDelete("posts", postId);
+            } catch (_) {}
+            showToast("تم حذف الإعلان");
+        };
+
+        // GALLERY & WORKS SPACE
+        window.openAddWorkModal = function() {
+            uploadedWorkPhoto = "";
+            uploadedWorkAttachment = null;
+            document.getElementById('add-work-form').reset();
+            document.getElementById('work-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('work-photo-preview').innerHTML = `
+                <div class="w-12 h-12 rounded-2xl bg-gold/20 text-gold-dark flex items-center justify-center mb-2">
+                    <i data-lucide="image-plus" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-extrabold text-navy">اضغط لاختيار صورة النشاط أو المشروع *</span>
+                <span class="text-[10px] text-slate-400 mt-1">يتم رفع الملفات إلى حاوية epc-files في Supabase</span>
+            `;
+            const modal = document.getElementById('add-work-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        };
+
+        window.closeAddWorkModal = function() {
+            const modal = document.getElementById('add-work-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        document.getElementById('add-work-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            if (!uploadedWorkPhoto) {
+                showToast("يرجى اختيار صورة للعمل أو النشاط أولاً!", "error");
+                return;
+            }
+
+            const btn = document.getElementById('work-submit-btn');
+            btn.disabled = true;
+
+            const title = document.getElementById('work-title').value.trim();
+            const category = document.getElementById('work-category').value;
+            const date = document.getElementById('work-date').value;
+            const desc = document.getElementById('work-desc').value.trim();
+
+            const imageUrl = await uploadToEpcFiles(uploadedWorkPhoto, "works", "work.jpg");
+            let attachmentUrl = "";
+            if (uploadedWorkAttachment) {
+                attachmentUrl = await uploadToEpcFiles(uploadedWorkAttachment, "attachments", uploadedWorkAttachment.name);
+            }
+
+            const id = 'work-' + Date.now();
+            const ts = Date.now();
+
+            const newWork = {
+                id,
+                title,
+                category,
+                date,
+                desc,
+                image: imageUrl,
+                attachmentUrl,
+                author: currentUser?.name || 'قائد النادي',
+                likes: 0,
+                timestamp: ts
+            };
+
+            closeAddWorkModal();
+
+            clubWorks.unshift(newWork);
+            saveLocalCache();
+            renderGallery();
+            updateStats();
+
+            try {
+                await sbInsert("works", {
+                    id,
+                    title,
+                    category,
+                    work_date: date,
+                    description: desc,
+                    image_url: imageUrl,
+                    attachment_url: attachmentUrl,
+                    author: newWork.author,
+                    likes: 0,
+                    created_at: ts
+                });
+            } catch (err) {
+                console.warn("Work sync fallback:", err);
+            }
+
+            btn.disabled = false;
+            showToast("تم نشر العمل في معرض النادي بنجاح! 📸");
+        });
+
+        window.filterGallery = function(category, ev) {
+            currentGalleryFilter = category;
+            document.querySelectorAll('.gal-filter').forEach(btn => {
+                btn.classList.remove('bg-navy', 'text-gold-light');
+                btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            });
+            if (ev && ev.target) {
+                ev.target.classList.add('bg-navy', 'text-gold-light');
+                ev.target.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            }
+            renderGallery();
+        };
+
+        function renderGallery() {
+            const container = document.getElementById('gallery-works-list');
+            const isLeader = currentUser?.role === 'leader';
+            const filtered = currentGalleryFilter === 'all'
+                ? clubWorks
+                : clubWorks.filter(w => w.category === currentGalleryFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-8 text-center border border-dashed border-gold/50 space-y-3">
+                        <div class="w-16 h-16 rounded-3xl bg-gold-soft text-gold-dark flex items-center justify-center mx-auto">
+                            <i data-lucide="camera" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-navy">لم يتم نشر أي صور أو أشغال بعد</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            ابدأ بتوثيق أول نشاط، ملتقى علمي، أو مشروع طلابي لنادي رواد الاقتصاد!
+                        </p>
+                        ${(isLeader || allowMembersToPostWorks) ? `
+                            <button onclick="openAddWorkModal()" class="mt-2 px-5 py-3 rounded-2xl bg-navy text-gold-light text-xs font-extrabold shadow-md inline-flex items-center gap-1.5">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                <span>إضافة أول صورة أو عمل</span>
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = filtered.map(work => `
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 animate-slide-up">
+                    <div class="relative h-52 bg-slate-900 cursor-pointer group" onclick="openLightbox('${work.id}')">
+                        <img src="${work.image}" alt="${work.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-dark/80 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-navy/90 backdrop-blur-sm border border-gold/40 text-gold-light text-[10px] font-extrabold">
+                            ${work.category}
+                        </span>
+                        <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-black/50 text-white text-[10px] font-mono">
+                            ${work.date}
+                        </span>
+                        <div class="absolute bottom-3 right-3 text-white flex items-center gap-1 text-[11px] font-bold">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-gold-light"></i>
+                            <span>تكبير</span>
+                        </div>
+                    </div>
+                    <div class="p-4 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="text-sm font-extrabold text-navy leading-snug">${work.title}</h3>
+                            ${isLeader ? `
+                                <button onclick="window.deleteWork('${work.id}')" class="text-slate-300 hover:text-red-500 transition shrink-0" title="حذف العمل">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                        <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">${work.desc}</p>
+                        ${work.attachmentUrl ? `
+                            <a href="${work.attachmentUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-bold text-navy underline">
+                                <i data-lucide="paperclip" class="w-3.5 h-3.5 text-gold-dark"></i>
+                                <span>تحميل الملف المرفق</span>
+                            </a>
+                        ` : ''}
+                        <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-[11px] text-slate-400 font-bold">بواسطة: ${work.author}</span>
+                            <button onclick="window.likeWork('${work.id}')" class="px-3 py-1 rounded-xl bg-gold-soft/60 text-gold-dark text-xs font-extrabold flex items-center gap-1 hover:bg-gold-soft transition">
+                                <i data-lucide="heart" class="w-3.5 h-3.5 fill-gold text-gold"></i>
+                                <span>${work.likes || 0}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        window.openLightbox = function(workId) {
+            const work = clubWorks.find(w => w.id === workId);
+            if (!work) return;
+            document.getElementById('lb-image').src = work.image;
+            document.getElementById('lb-category').textContent = work.category;
+            document.getElementById('lb-title').textContent = work.title;
+            document.getElementById('lb-date').textContent = work.date;
+            document.getElementById('lb-desc').textContent = work.desc;
+            document.getElementById('lb-author').textContent = `نُشر بواسطة: ${work.author}`;
+            document.getElementById('lb-likes').textContent = `${work.likes || 0} إعجاب`;
+
+            const fileLink = document.getElementById('lb-file-link');
+            if (work.attachmentUrl) {
+                fileLink.href = work.attachmentUrl;
+                fileLink.classList.remove('hidden');
+            } else {
+                fileLink.classList.add('hidden');
+            }
+
+            const lb = document.getElementById('lightbox-modal');
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+        };
+
+        window.closeLightbox = function() {
+            const lb = document.getElementById('lightbox-modal');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+        };
+
+        window.likeWork = async function(workId) {
+            const work = clubWorks.find(w => w.id === workId);
+            if (!work) return;
+            const newLikes = (work.likes || 0) + 1;
+            work.likes = newLikes;
+            saveLocalCache();
+            renderGallery();
+            try {
+                await sbPatch("works", workId, { likes: newLikes });
+            } catch (_) {}
+        };
+
+        window.deleteWork = async function(workId) {
+            clubWorks = clubWorks.filter(w => w.id !== workId);
+            saveLocalCache();
+            renderGallery();
+            updateStats();
+            try {
+                await sbDelete("works", workId);
+            } catch (_) {}
+            showToast("تم حذف المنشور من المعرض");
+        };
+
+        // CHAT SPACE
+        function renderChat() {
+            const list = document.getElementById('chat-messages-list');
+            const isLeaderUser = currentUser?.role === 'leader';
+
+            if (chatMessages.length === 0) {
+                list.innerHTML = `
+                    <div class="my-auto text-center p-6 space-y-2">
+                        <div class="w-12 h-12 rounded-2xl bg-navy/10 text-navy flex items-center justify-center mx-auto">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-gold-dark"></i>
+                        </div>
+                        <h4 class="text-xs font-extrabold text-navy">مرحباً بكم في فضاء أعضاء نادي رواد الاقتصاد</h4>
+                        <p class="text-[11px] text-slate-400">ابدأ المحادثة الآن لتنسيق نشاطات ومشاريع النادي!</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            list.innerHTML = chatMessages.map(msg => {
+                const isMine = currentUser && msg.senderUid === currentUser.uid;
+                const isMsgLeader = msg.role === 'leader';
+                return `
+                    <div class="flex flex-col ${isMine ? 'items-start' : 'items-end'}">
+                        <div class="max-w-[82%] rounded-2xl p-3.5 shadow-sm relative group ${isMine ? 'bg-navy text-white rounded-tr-none' : 'bg-white text-slate-800 border border-slate-100 rounded-tl-none'}">
+                            <div class="flex items-center justify-between gap-3 mb-1">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[11px] font-extrabold ${isMine ? 'text-gold-light' : 'text-navy'}">${msg.senderName}</span>
+                                    ${isMsgLeader ? '<span class="px-1.5 py-0.5 rounded bg-gold/20 text-gold text-[9px] font-extrabold">👑 قائد النادي</span>' : ''}
+                                </div>
+                                ${isLeaderUser ? `
+                                    <button onclick="window.deleteChatMsg('${msg.id}')" class="text-[10px] opacity-50 hover:opacity-100 text-red-400">
+                                        <i data-lucide="x" class="w-3 h-3"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
+                            <p class="text-xs leading-relaxed">${msg.text}</p>
+                            <span class="block text-[9px] mt-1.5 ${isMine ? 'text-slate-300' : 'text-slate-400'} text-left">${msg.time}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+            list.scrollTop = list.scrollHeight;
+        }
+
+        document.getElementById('chat-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text || !currentUser) return;
+
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' });
+            const id = 'msg-' + Date.now();
+            const ts = Date.now();
+
+            const newMsg = {
+                id,
+                senderUid: currentUser.uid,
+                senderName: currentUser.name,
+                role: currentUser.role,
+                text,
+                time: timeStr,
+                timestamp: ts
+            };
+
+            input.value = '';
+            chatMessages.push(newMsg);
+            saveLocalCache();
+            renderChat();
+
+            try {
+                await sbInsert("messages", {
+                    id,
+                    sender_uid: currentUser.uid,
+                    sender_name: currentUser.name,
+                    role: currentUser.role,
+                    text,
+                    time_label: timeStr,
+                    created_at: ts
+                });
+            } catch (err) {
+                console.warn("Chat sync fallback:", err);
+            }
+        });
+
+        window.deleteChatMsg = async function(msgId) {
+            chatMessages = chatMessages.filter(m => m.id !== msgId);
+            saveLocalCache();
+            renderChat();
+            try {
+                await sbDelete("messages", msgId);
+            } catch (_) {}
+        };
+
+        // LEADER ADMIN DASHBOARD
+        function renderAdminLists() {
+            const pending = allMembers.filter(m => m.status === 'pending');
+            const active = allMembers.filter(m => m.status !== 'pending');
+
+            document.getElementById('pending-count-badge').textContent = pending.length;
+            document.getElementById('active-members-count').textContent = `${active.length} عضو`;
+
+            const dotPing = document.getElementById('nav-pending-dot');
+            const dotStatic = document.getElementById('nav-pending-dot-static');
+            if (currentUser?.role === 'leader' && pending.length > 0) {
+                dotPing.classList.remove('hidden');
+                dotStatic.classList.remove('hidden');
+            } else {
+                dotPing.classList.add('hidden');
+                dotStatic.classList.add('hidden');
+            }
+
+            const pendingContainer = document.getElementById('admin-pending-list');
+            if (pending.length === 0) {
+                pendingContainer.innerHTML = `
+                    <div class="bg-white rounded-2xl p-5 text-center text-xs text-slate-400 border border-slate-100">
+                        لا توجد طلبات انضمام معلقة حالياً
+                    </div>
+                `;
+            } else {
+                pendingContainer.innerHTML = pending.map(m => `
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-amber-200/80 space-y-3 animate-slide-up">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-100 border border-gold overflow-hidden shrink-0 flex items-center justify-center">
+                                ${m.photo ? `<img src="${m.photo}" class="w-full h-full object-cover">` : `<i data-lucide="user" class="w-6 h-6 text-slate-400"></i>`}
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h4 class="text-sm font-extrabold text-navy truncate">${m.name}</h4>
+                                <p class="text-[11px] text-slate-600 font-semibold">${m.major} • ${m.level}</p>
+                                <p class="text-[10px] text-gold-dark font-bold mt-0.5">${m.committee || 'عضو عام'}</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-2.5 flex items-center justify-between text-[11px] font-mono text-slate-600">
+                            <span>ID: ${m.studentId}</span>
+                            <a href="tel:${m.phone}" class="text-navy font-bold underline flex items-center gap-1">
+                                <i data-lucide="phone" class="w-3 h-3 text-emerald-600"></i>
+                                <span>${m.phone}</span>
+                            </a>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="window.updateMemberStatus('${m.uid}', 'approved')" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow-sm hover:bg-emerald-700 transition flex items-center justify-center gap-1">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                                <span>قبول وتفعيل</span>
+                            </button>
+                            <button onclick="window.updateMemberStatus('${m.uid}', 'banned')" class="py-2.5 rounded-xl bg-red-50 text-red-600 text-xs font-extrabold hover:bg-red-100 transition flex items-center justify-center gap-1">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                                <span>رفض الطلب</span>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const membersContainer = document.getElementById('admin-members-list');
+            membersContainer.innerHTML = active.map(m => `
+                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 overflow-hidden shrink-0 flex items-center justify-center border border-slate-200">
+                            ${m.photo ? `<img src="${m.photo}" class="w-full h-full object-cover">` : `<i data-lucide="user" class="w-5 h-5 text-slate-400"></i>`}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <h4 class="text-xs font-extrabold text-navy truncate">${m.name}</h4>
+                                ${m.role === 'leader' ? '<span class="px-2 py-0.5 rounded-full bg-gold-soft text-gold-dark text-[9px] font-extrabold shrink-0">👑 القائد</span>' : ''}
+                                ${m.status === 'banned' ? '<span class="px-2 py-0.5 rounded-full bg-red-50 text-red-600 text-[9px] font-extrabold shrink-0">مرفوض/محظور</span>' : ''}
+                            </div>
+                            <p class="text-[10px] text-slate-500 truncate">${m.major} • <span class="font-mono">${m.serial || ''}</span></p>
+                        </div>
+                    </div>
+                    ${m.uid !== currentUser?.uid ? `
+                        <button onclick="window.updateMemberStatus('${m.uid}', '${m.status === 'banned' ? 'approved' : 'banned'}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0 ${m.status === 'banned' ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600'}">
+                            ${m.status === 'banned' ? 'تفعيل' : 'حظر'}
+                        </button>
+                    ` : '<span class="text-[10px] text-gold-dark font-extrabold shrink-0">أنت</span>'}
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        window.updateMemberStatus = async function(uid, newStatus) {
+            const idx = allMembers.findIndex(m => m.uid === uid);
+            if (idx !== -1) allMembers[idx].status = newStatus;
+            saveLocalCache();
+            renderAdminLists();
+            updateStats();
+
+            try {
+                await sbPatch("members", uid, { status: newStatus });
+            } catch (err) {
+                console.warn("Member status patch fallback:", err);
+            }
+            showToast(newStatus === 'approved' ? "تم قبول الطالب وتفعيل بطاقته بنجاح ✓" : "تم رفض/تقييد العضو");
+        };
+
+        // 10. MODAL & TOAST HELPERS
+        window.confirmResetAccount = function() {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-title').textContent = "تسجيل الخروج";
+            document.getElementById('confirm-message').textContent = "هل تريد تسجيل الخروج والعودة إلى البوابة الرئيسية؟";
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('confirm-cancel-btn').onclick = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+            document.getElementById('confirm-ok-btn').onclick = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                localStorage.removeItem('epc_sb_active_user');
+                currentUser = null;
+                routeUserScreen();
+            };
+        };
+
+        function showToast(message, type = "success") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2.5 animate-slide-up ${type === 'error' ? 'bg-red-600 text-white' : 'bg-navy text-white border border-gold/40'}`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 ${type === 'error' ? 'text-white' : 'text-gold-light'} shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.remove();
+            }, 3400);
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
 </body>
 </html>
