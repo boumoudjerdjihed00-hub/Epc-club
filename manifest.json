@@ -2,7 +2,7 @@
   "name": "رواد الاقتصاد - Economics Pioneers Club",
   "short_name": "رواد الاقتصاد",
   "description": "المنصة الرقمية الرسمية لنادي رواد الاقتصاد بجامعة أحمد زبانة - غليزان",
-  "start_url": "/Epc-club/index.html",
+  "start_url": "/Epc-club/",
   "scope": "/Epc-club/",
   "id": "/Epc-club/",
   "display": "standalone",
